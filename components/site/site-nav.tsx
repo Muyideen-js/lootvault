@@ -21,7 +21,7 @@ export const SITE_NAV = [
   ["/store", "Storefront ↗", true],
 ] as const;
 
-export const DOCS_URL = "https://github.com/willmexi/opengacha/blob/main/docs/OPENGACHA.md";
+export const DOCS_URL = "/docs";
 
 export function SiteNav() {
   const path = usePathname();
@@ -76,7 +76,7 @@ export function SiteNav() {
 
         <div className="ml-auto flex shrink-0 items-center gap-2">
           <ThemeToggle />
-          <a href={DOCS_URL} target="_blank" rel="noreferrer" className="btn-corner hidden px-4 py-[9px] text-[11px] leading-none sm:inline-flex">
+          <a href={DOCS_URL} className="btn-corner hidden px-4 py-[9px] text-[11px] leading-none sm:inline-flex">
             <span className="c c-tl" aria-hidden />
             <span className="c c-tr" aria-hidden />
             <span className="c c-bl" aria-hidden />
@@ -104,7 +104,7 @@ export function SiteNav() {
               {label}
             </Link>
           ))}
-          <a href={DOCS_URL} target="_blank" rel="noreferrer" className="px-3 py-3 text-[15px]" style={{ color: "var(--muted)" }}>
+          <a href={DOCS_URL} className="px-3 py-3 text-[15px]" style={{ color: "var(--muted)" }}>
             Docs ↗
           </a>
         </nav>

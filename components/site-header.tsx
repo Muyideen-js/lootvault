@@ -26,7 +26,7 @@ const NAV = [
 const ELSEWHERE = [
   ["/", "LootVault ↗"],
   ["/manage", "Manage ↗"],
-  ["https://github.com/willmexi/opengacha/blob/main/docs/OPENGACHA.md", "Docs ↗"],
+  ["/docs", "Docs ↗"],
 ] as const;
 
 export function SiteHeader() {
@@ -79,14 +79,6 @@ export function SiteHeader() {
       </nav>
 
       <div className="ml-auto flex shrink-0 items-center gap-2">
-        <a
-          href="https://github.com/willmexi/opengacha"
-          className="label hidden transition-colors hover:text-[var(--text)] sm:inline"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Source
-        </a>
         {/* Open acquisitions: every unsettled pull, on any pack here.
             Renders nothing until a wallet is connected. */}
         <AcquisitionsMenu />

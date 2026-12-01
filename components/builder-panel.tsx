@@ -87,7 +87,7 @@ await resolve(w, addr, pool, done, c, meta, "keep")`}
           <p className="m-0 mt-3 text-[12px] leading-[1.65]" style={{ color: "var(--muted)" }}>
             That is the whole integration, in <code className="figure text-[11px]">lib/gacha</code>. No API key: the
             wallet signs and the program settles.{" "}
-            <a href="https://www.opengacha.io/docs" className="underline underline-offset-2" target="_blank" rel="noreferrer">
+            <a href="/docs" className="underline underline-offset-2">
               Protocol docs
             </a>
           </p>

@@ -40,11 +40,11 @@ const ENFORCED = [
 
 const FORK: readonly (readonly [string, string, string?])[] = [
   [
-    "Clone and run it",
-    "Then copy .env.example to .env.local, add your RPC, and npm run dev. SQLite writes itself on first run.",
-    "git clone https://github.com/willmexi/opengacha.git\ncd opengacha && npm install && npm run dev",
+    "Run it",
+    "Copy .env.example to .env.local, add your RPC, and npm run dev. SQLite writes itself on first run.",
+    "npm install && npm run dev",
   ],
-  ["List your pools", "pools.json is the whole storefront: an address, a name, pack art. Make a pool at opengacha.io/create, copy its brief from Manage's API & SDK tab, and paste the address in."],
+  ["List your pools", "pools.json is the whole storefront: an address, a name, pack art. Make a pool at /create, copy its brief from Manage, and paste the address in."],
   ["Read lib/gacha", "Every call the site makes: read the pool, quote, request, wait for the draw, settle. No API key and no backend of ours."],
   ["Make it yours", "Your domain, your type, your art. Fees split on chain between the pool's creator and the protocol; nothing here can move them."],
 ];
@@ -80,18 +80,6 @@ export default function Home() {
                 <span className="c c-br" aria-hidden />
                 Watch the reel
               </Link>
-              {/* The open-source affordance every storefront should wear:
-                  the repo, one click from the hero, "fork" said in so many
-                  words. */}
-              <a
-                href="https://github.com/willmexi/opengacha/fork"
-                target="_blank"
-                rel="noreferrer"
-                className="btn-ghost px-4 py-[13px] text-[11px] leading-none"
-                title="Fork this storefront on GitHub"
-              >
-                Fork on GitHub ↗
-              </a>
             </div>
             <LiveLine />
           </div>
@@ -187,17 +175,9 @@ const [c]  = await drawnCards(addr, done.requestId)
 await resolve(w, addr, pool, done, c, meta, "keep")`}
             </pre>
             <div className="mt-auto flex flex-wrap gap-3">
-              <a href="https://www.opengacha.io/docs" className="btn-ghost px-4 py-3 text-[11px] leading-none">
-                Read the docs ↗
-              </a>
-              <a
-                href="https://github.com/willmexi/opengacha"
-                target="_blank"
-                rel="noreferrer"
-                className="btn-ghost px-4 py-3 text-[11px] leading-none"
-              >
-                Source on GitHub ↗
-              </a>
+              <Link href="/docs" className="btn-ghost px-4 py-3 text-[11px] leading-none">
+                Read the docs
+              </Link>
             </div>
           </div>
         </section>
@@ -208,9 +188,9 @@ await resolve(w, addr, pool, done, c, meta, "keep")`}
           style={{ color: "var(--faint)" }}
         >
           <span>LootVault · open-source storefront (MIT) on an on-chain gacha protocol</span>
-          <a href="https://github.com/willmexi/opengacha" className="underline underline-offset-2">
-            github.com/willmexi/opengacha
-          </a>
+          <Link href="/" className="underline underline-offset-2">
+            lootvault
+          </Link>
         </footer>
       </main>
     </div>

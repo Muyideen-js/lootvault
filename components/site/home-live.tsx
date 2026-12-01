@@ -62,9 +62,9 @@ export function CodeTabs() {
             {t}
           </button>
         ))}
-        <a href="https://github.com/willmexi/opengacha/tree/main/lib/gacha" target="_blank" rel="noreferrer" className="figure ml-auto text-[12px]" style={{ color: "var(--muted)" }}>
-          lib/gacha ↗
-        </a>
+        <Link href="/docs" className="figure ml-auto text-[12px]" style={{ color: "var(--muted)" }}>
+          lib/gacha
+        </Link>
       </div>
       <pre className="figure scroll-quiet m-0 overflow-x-auto px-5 py-5 text-[12.5px] leading-[2]">
         {lines.map((l, i) => (

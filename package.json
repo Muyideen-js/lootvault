@@ -41,9 +41,5 @@
     "metaplex",
     "opengacha"
   ],
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/willmexi/opengacha"
-  },
   "homepage": "https://www.opengacha.io"
 }

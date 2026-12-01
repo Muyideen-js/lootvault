@@ -286,8 +286,6 @@ export default function Home() {
                 </Link>
                 <a
                   href={DOCS_URL}
-                  target="_blank"
-                  rel="noreferrer"
                   className="btn-corner px-6 py-[14px] text-[12px] leading-none"
                 >
                   <Corners />

@@ -20,7 +20,6 @@ const NAVIGATION = [
 const ELSEWHERE = [
   ["https://x.com/", "X"],
   ["/store", "Storefront"],
-  ["https://github.com/willmexi/opengacha", "GitHub"],
   [SOLSCAN, "Solscan"],
 ] as const;
 

@@ -1,6 +1,6 @@
 # LootVault · NFT / TCG gacha storefront on Solana
 
-> LootVault is a rebranded copy of the MIT-licensed [opengacha](https://github.com/willmexi/opengacha) storefront (see LICENSE). Only the name, logo, icons and share image changed. Brand assets are regenerated with `node scripts/brand.mjs`.
+> LootVault is a rebranded copy of the MIT-licensed opengacha storefront (see LICENSE). Only the name, logo, icons and share image changed. Brand assets are regenerated with `node scripts/brand.mjs`.
 
 ## Original README
 
