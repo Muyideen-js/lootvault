@@ -1,33 +1,49 @@
 {
   "name": "lootvault",
+  "version": "0.1.0",
   "private": true,
-  "version": "1.0.0",
-  "type": "module",
   "license": "MIT",
+  "description": "Open-source NFT gacha storefront on Solana: pack opening, keep or cash out, deposit and earn, on the Open Gacha Protocol. Fork it, point it at your pool, ship it.",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json && vite build",
-    "preview": "vite preview",
-    "og": "node scripts/og.mjs"
+    "dev": "next dev -p 3020",
+    "build": "next build",
+    "start": "next start"
   },
   "dependencies": {
-    "framer-motion": "^11.11.17",
-    "lucide-react": "^0.460.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-router-dom": "^6.28.0",
-    "recharts": "^2.13.3"
+    "@coral-xyz/anchor": "^0.32.1",
+    "@noble/hashes": "^1.4.0",
+    "@solana/web3.js": "^1.98.4",
+    "geist": "^1.7.2",
+    "next": "16.2.12",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
   },
   "devDependencies": {
-    "@types/node": "^22.9.0",
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
-    "@vitejs/plugin-react": "^4.3.3",
-    "autoprefixer": "^10.4.20",
-    "postcss": "^8.4.49",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^24.13.3",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
     "sharp": "^0.33.5",
-    "tailwindcss": "^3.4.15",
-    "typescript": "^5.6.3",
-    "vite": "^5.4.11"
-  }
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  },
+  "keywords": [
+    "solana",
+    "gacha",
+    "nft",
+    "blind-box",
+    "pack-opening",
+    "tcg",
+    "pokemon",
+    "vrf",
+    "open-source",
+    "nextjs",
+    "metaplex",
+    "opengacha"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/willmexi/opengacha"
+  },
+  "homepage": "https://www.opengacha.io"
 }

@@ -1,12 +1,10 @@
 MIT License
 
 Copyright (c) opengacha contributors (https://github.com/willmexi/opengacha)
-Copyright (c) 2026 LOOTVAULT
+Copyright (c) 2026 LootVault
 
-This project is a fork of the open-source opengacha storefront, released
-under the MIT License. Its pack-reveal stage machine, reel physics and
-rarity/odds model are adapted in src/components/PackRip.tsx,
-src/components/Reel.tsx and src/lib/gacha.ts.
+LootVault is a rebranded copy of the open-source opengacha storefront,
+released under the MIT License (declared in the original package.json).
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
