@@ -19,6 +19,7 @@ import { BAND, Slab, type RevealCard } from "@/components/slab";
 
 export type { RevealCard };
 
+const TEAR_MS = 800;
 const PRINT_MS = 950;
 const HOLD_MS = 1500;
 
@@ -61,7 +62,7 @@ export function PackRip({
   useEffect(() => {
     if (!ripping || !card) return;
     if (step >= rungs.length) return;
-    const t = setTimeout(() => setStep((s) => s + 1), step < 0 ? 700 : PRINT_MS);
+    const t = setTimeout(() => setStep((s) => s + 1), step < 0 ? TEAR_MS : PRINT_MS);
     return () => clearTimeout(t);
   }, [ripping, card, step, rungs.length]);
 
@@ -76,7 +77,7 @@ export function PackRip({
 
   return (
     <div className="flex min-h-[420px] w-full flex-col items-center justify-center gap-6">
-      {(!ripping || (ripping && !card)) && (
+      {(!ripping || !card) && (
         <div className="flex flex-col items-center gap-5">
           <img
             src={packArt}
@@ -116,7 +117,22 @@ export function PackRip({
         </div>
       )}
 
-      {sealed && card && <Slab card={card} cert={cert} odds={odds} sealing width={360} />}
+      {/* The draw is known: the pack tears open in the card's colour. */}
+      {ripping && card && step < 0 && (
+        <div className="tear h-[clamp(240px,38vh,410px)] w-[clamp(140px,22vh,240px)]" style={{ ["--flash" as string]: BAND[card.rarity] }}>
+          <img src={packArt} alt="" className="tear-body" draggable={false} />
+          <img src={packArt} alt="" className="tear-top" draggable={false} />
+          <span className="tear-flash" aria-hidden />
+        </div>
+      )}
+
+      {sealed && card && (
+        <div className="card-flip">
+          <div className="rarity-glow" style={{ ["--glow" as string]: BAND[card.rarity] }}>
+            <Slab card={card} cert={cert} odds={odds} sealing width={360} />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

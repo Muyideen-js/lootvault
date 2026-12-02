@@ -20,7 +20,7 @@ export const SITE_NAV = [
   ["/explore", "Explore", false],
   ["/manage", "Manage", false],
   ["/create", "Create", false],
-  ["/store", "Storefront ↗", true],
+  ["/packs", "Storefront ↗", true],
 ] as const;
 
 export const DOCS_URL = "/docs";
@@ -85,7 +85,7 @@ export function SiteNav() {
         <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
           {/* wrappers own visibility: .store-cta and .btn-corner set their own display */}
           <span className="md:hidden">
-            <Link href="/store" className="store-cta">
+            <Link href="/packs" className="store-cta">
               Storefront
             </Link>
           </span>

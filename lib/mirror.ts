@@ -16,6 +16,8 @@ import { fetchOffChain, gatewayUrl, readOnChainMeta } from "@/lib/gacha/metadata
 import { shelfArt } from "@/lib/directory";
 import { expectedValue, sol } from "@/lib/gacha/price";
 import * as store from "@/lib/db";
+import { POOLS } from "@/lib/config";
+import { lootvaultArt } from "@/lib/display-art";
 
 const POOL_TTL_MS = 8_000;
 
@@ -124,7 +126,7 @@ export async function ensureMetas(mints: string[]): Promise<Map<string, store.St
 export async function snapshot(address: string, fresh = false): Promise<Snapshot> {
   const cached = store.getPool<PoolJson>(address);
   if (!fresh && cached && Date.now() - cached.fetchedAt < POOL_TTL_MS) {
-    return assemble(cached.info, store.getPositions(address), cached.fetchedAt);
+    return assemble(address, cached.info, store.getPositions(address), cached.fetchedAt);
   }
   const key = new PublicKey(address);
   const info = await readPool(key);
@@ -145,11 +147,13 @@ export async function snapshot(address: string, fresh = false): Promise<Snapshot
   const json = toJson(info);
   store.putPool(address, json);
   store.putPositions(address, rows);
-  return assemble(json, rows, Date.now());
+  return assemble(address, json, rows, Date.now());
 }
 
-async function assemble(pool: PoolJson, rows: store.StoredPosition[], fetchedAt: number): Promise<Snapshot> {
+async function assemble(address: string, pool: PoolJson, rows: store.StoredPosition[], fetchedAt: number): Promise<Snapshot> {
   const metas = await ensureMetas(rows.map((r) => r.mint));
+  const ownArt = POOLS.find((p) => p.address === address)?.cardArt === "lootvault";
+  const ev = BigInt(pool.evLamports);
   const cards: CardJson[] = rows.map((r) => {
     const m = metas.get(r.mint);
     return {
@@ -165,7 +169,7 @@ async function assemble(pool: PoolJson, rows: store.StoredPosition[], fetchedAt:
       standard: r.standard,
       odds: r.odds,
       name: m?.name ?? `${r.mint.slice(0, 4)}…${r.mint.slice(-4)}`,
-      image: m?.image ? gatewayUrl(m.image) : null,
+      image: ownArt ? lootvaultArt(r.mint, BigInt(r.backing), ev) : m?.image ? gatewayUrl(m.image) : null,
       collection: m?.collection ?? null,
       tokenStandard: m?.tokenStandard ?? null,
       ruleSet: m?.ruleSet ?? null,

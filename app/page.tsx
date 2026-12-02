@@ -230,7 +230,7 @@ export default function Home() {
                 >
                   Explore
                 </Link>
-                <Link href="/store" className="store-cta !h-[40px] !px-4">
+                <Link href="/packs" className="store-cta !h-[40px] !px-4">
                   Try the storefront <span className="store-tag">No wallet</span>
                 </Link>
                 <a

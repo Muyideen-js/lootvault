@@ -9,8 +9,10 @@
  * draw lands, prints the cert, seals the card, and then asks what you want
  * done with it.
  *
- * "Free demo" runs the same rip on a random card from the pool — no wallet,
- * no SOL — so nobody has to spend anything to see what they are buying.
+ * "Pull free" runs the same rip on a random card from the pool, then asks
+ * the same keep-or-buyback question with the pool's real bid, no wallet and
+ * no SOL, so nobody has to connect anything to see what they are buying.
+ * Free pulls are remembered in this browser.
  */
 
 import { Suspense, useEffect, useRef, useState } from "react";
@@ -22,7 +24,8 @@ import { Storefront } from "@/components/frame";
 import { PackRip } from "@/components/packs";
 import { PullControls } from "@/components/pull-controls";
 import { SideTabs, type Tab } from "@/components/side-tabs";
-import type { RevealCard } from "@/components/slab";
+import { DemoChoice, FreePullHistory, useFreePulls, type DemoPull } from "@/components/demo-choice";
+import { cashOutPayout, sol } from "@/lib/gacha/price";
 import { usePlay } from "@/lib/play";
 import { usePoolSlug } from "@/lib/use-pool-slug";
 import { formatOdds, revealCard } from "@/lib/reveal";
@@ -59,21 +62,37 @@ function Packs({ slug, onPick }: { slug: string; onPick: (s: string) => void }) 
     settled.current = true;
     void play.resume(wanted);
   }, [settleParam, play.openPulls, stage, play]);
-  const [demo, setDemo] = useState<{ card: RevealCard; cert: string; odds: string } | null>(null);
+  const [demo, setDemo] = useState<(DemoPull & { odds: string }) | null>(null);
+  // The free pull knows its card at once; it is shown after a beat of
+  // rattling, the way a real draw keeps you waiting.
+  const [demoLanded, setDemoLanded] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const [tab, setTab] = useState<Tab>("packs");
+  const freePulls = useFreePulls();
 
   const drawn = play.cards[0];
   const inFlight = stage === "waiting" || stage === "drawn" || stage === "settling" || stage === "settled";
   const ripping = demo !== null || inFlight;
   // What the cert announces: the demo card, or the real one once drawn.
-  const card =
-    demo?.card ?? (drawn && snapshot && stage !== "waiting" ? revealCard(drawn.meta, snapshot.pool.evLamports) : null);
+  const card = demo
+    ? demoLanded
+      ? demo.card
+      : null
+    : drawn && snapshot && stage !== "waiting"
+      ? revealCard(drawn.meta, snapshot.pool.evLamports)
+      : null;
   const cert = demo ? demo.cert : drawn ? `Cert #${drawn.position.positionId}` : undefined;
   const odds = demo?.odds ?? (drawn ? formatOdds(drawn.meta.odds) : undefined);
 
+  useEffect(() => {
+    if (!demo || demoLanded) return;
+    const t = setTimeout(() => setDemoLanded(true), 1300);
+    return () => clearTimeout(t);
+  }, [demo, demoLanded]);
+
   const startOver = () => {
     setDemo(null);
+    setDemoLanded(false);
     setRevealed(false);
     play.reset();
   };
@@ -81,12 +100,22 @@ function Packs({ slug, onPick }: { slug: string; onPick: (s: string) => void }) 
     const live = (snapshot?.cards ?? []).filter((c) => c.status === "active");
     if (!snapshot || live.length === 0) return;
     const pick = live[Math.floor(Math.random() * live.length)];
+    play.reset();
     setRevealed(false);
+    setDemoLanded(false);
     setDemo({
       card: revealCard(pick, snapshot.pool.evLamports),
       cert: `Cert #${pick.positionId}`,
       odds: formatOdds(pick.odds),
+      buybackSol: sol(cashOutPayout(BigInt(pick.backingLamports), snapshot.pool.bidRateBps)),
+      at: Date.now(),
     });
+  };
+  const decideDemo = (exit: "keep" | "buyback") => {
+    if (!demo) return;
+    const done = { ...demo, exit };
+    setDemo(done);
+    freePulls.add({ card: done.card, cert: done.cert, buybackSol: done.buybackSol, exit, at: done.at });
   };
 
   return (
@@ -109,6 +138,10 @@ function Packs({ slug, onPick }: { slug: string; onPick: (s: string) => void }) 
             onDone={() => setRevealed(true)}
           />
 
+          {demo && revealed && <DemoChoice pull={demo} onDecide={decideDemo} onAgain={runDemo} />}
+
+          {!ripping && <FreePullHistory list={freePulls.list} />}
+
           {!demo && drawn && revealed && (
             <ExitChoice
               card={drawn}
@@ -128,7 +161,7 @@ function Packs({ slug, onPick }: { slug: string; onPick: (s: string) => void }) 
           <div className="flex flex-wrap items-center justify-between gap-4">
             <p className="m-0 text-[12.5px] leading-[1.55]" style={{ color: "var(--muted)" }}>
               {demo
-                ? "This is a demo draw — same odds, no wallet, no SOL."
+                ? "Free pull: a random card from the real pool, same odds as a paid pull. No wallet, no SOL."
                 : stage === "waiting"
                   ? "Your pull is on chain. The draw lands in a few seconds and is verifiable."
                   : "Drawn. Decide what happens to the card."}

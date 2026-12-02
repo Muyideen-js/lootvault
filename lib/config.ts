@@ -22,6 +22,8 @@ export interface PoolConfig {
   art: string;
   /** Accent colour for this pack's glow and buttons. */
   accent: string;
+  /** "lootvault": show the cards with LootVault's own art (lib/display-art). */
+  cardArt?: "lootvault";
 }
 
 export const POOLS: PoolConfig[] = (

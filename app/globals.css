@@ -565,3 +565,36 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .store-cta, .store-cta::before { animation: none; }
 }
+
+/* The pack tearing open once the draw is known (components/packs), and the
+   card flipping in under a glow in its rarity's colour. */
+.tear { position: relative; }
+.tear > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.tear-top { clip-path: inset(0 0 72% 0); animation: tear-top 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.tear-body { clip-path: inset(28% 0 0 0); animation: tear-body 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.tear-flash {
+  position: absolute;
+  left: 50%;
+  top: 28%;
+  width: 140%;
+  height: 40px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--flash, #fff), transparent);
+  filter: blur(6px);
+  animation: tear-flash 0.75s ease-out both;
+  pointer-events: none;
+}
+@keyframes tear-top { 30% { transform: translate(0, -4px) rotate(-2deg); } to { transform: translate(-40px, -160px) rotate(-28deg); opacity: 0; } }
+@keyframes tear-body { 40% { transform: translateY(6px); } to { transform: translateY(120px) scale(0.9); opacity: 0; } }
+@keyframes tear-flash { from { opacity: 0; transform: translate(-50%, -50%) scaleX(0.2); } 30% { opacity: 1; } to { opacity: 0; transform: translate(-50%, -50%) scaleX(1.4); } }
+
+.card-flip { perspective: 1200px; }
+.card-flip > * { animation: card-flip 0.9s cubic-bezier(0.2, 0.9, 0.25, 1.15) both; transform-origin: 50% 60%; }
+@keyframes card-flip { from { transform: rotateY(95deg) scale(0.85); opacity: 0; filter: brightness(2.2); } 60% { opacity: 1; } to { transform: none; filter: none; } }
+.rarity-glow { animation: rarity-glow 2.4s ease-in-out infinite; border-radius: 6px; }
+@keyframes rarity-glow { 0%, 100% { box-shadow: 0 0 40px -6px var(--glow); } 50% { box-shadow: 0 0 90px 4px var(--glow); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tear-top, .tear-body, .tear-flash, .card-flip > *, .rarity-glow { animation: none; }
+}
