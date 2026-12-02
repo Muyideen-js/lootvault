@@ -117,7 +117,7 @@ function Flow({
           className="label absolute text-[9px]"
           style={{ left: "77%", top: -2 }}
         >
-          SOL
+          HYPE
         </span>
         <span
           className="label absolute flex h-[26px] w-[86px] items-center justify-center"
@@ -204,8 +204,8 @@ export default function Home() {
                 className="label flex items-center gap-2 px-3 py-2"
                 style={{ background: "var(--surface)", color: "var(--value)" }}
               >
-                Powered by{" "}
-                <span style={{ color: "var(--accent)" }}>Solana VRF</span>
+                Built on{" "}
+                <span style={{ color: "var(--accent)" }}>Elysium</span>
               </span>
               <h1
                 className="display m-0 mt-6 text-[clamp(40px,6.2vw,64px)]"
@@ -245,7 +245,7 @@ export default function Home() {
                 className="m-0 mt-6 text-[13px]"
                 style={{ color: "var(--muted)" }}
               >
-                About 0.2 SOL to launch
+                One transaction to launch
               </p>
             </div>
           </section>
@@ -295,7 +295,7 @@ export default function Home() {
                 className="m-0 mt-4 text-[14px] leading-[1.75]"
                 style={{ color: "var(--muted)" }}
               >
-                About 0.2 SOL and one transaction to launch, nothing to operate.
+                One transaction to launch, nothing to operate.
                 The protocol runs the randomness, the cranks and the backend.
                 You hold the pool and its keys.
               </p>
@@ -334,7 +334,7 @@ export default function Home() {
                 </span>
               </div>
               {[
-                ["To launch", "~0.2 SOL"],
+                ["To launch", "One transaction"],
                 ["To operate", "0"],
               ].map(([k, v]) => (
                 <div key={k} className="mt-4 flex items-baseline gap-3">
@@ -474,8 +474,8 @@ export default function Home() {
               className="m-0 mt-8 text-center text-[12px]"
               style={{ color: "var(--muted)" }}
             >
-              Accepts classic Metaplex NFTs, pNFTs with enforced royalties, and
-              Metaplex Core, including vaulted TCG cards.
+              Accepts ERC-721 and ERC-1155 collections on Elysium, including
+              vaulted TCG cards.
             </p>
           </section>
 
@@ -485,7 +485,7 @@ export default function Home() {
       </div>
 
       <section className="px-6 py-24 text-center">
-        <TypeHeading text="One wizard, four steps, about 0.2 SOL." speed={30} className="heading m-0 text-[clamp(30px,4vw,40px)]" />
+        <TypeHeading text="One wizard, four steps, one transaction." speed={30} className="heading m-0 text-[clamp(30px,4vw,40px)]" />
         <p className="m-0 mt-4 text-[14px]" style={{ color: "var(--muted)" }}>
           Your pool, your authority, your 75%, from the first block.
         </p>

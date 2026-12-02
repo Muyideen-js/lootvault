@@ -8,7 +8,7 @@ export function Legal({ title, sections }: { title: string; sections: [string, R
       <main className="frame mx-auto max-w-[1152px]">
         <div className="px-8 py-10" style={{ borderBottom: "1px dashed var(--line)" }}>
           <TypeHeading as="h1" text={title} className="heading m-0 text-[24px]" />
-          <p className="label m-0 mt-4">Pre-launch · storefront live on Solana devnet</p>
+          <p className="label m-0 mt-4">Pre-launch · on Elysium</p>
         </div>
         <div className="mx-auto max-w-[720px] px-8 py-12">
           {sections.map(([h, body], i) => (

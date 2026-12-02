@@ -13,6 +13,7 @@ import { Slab } from "@/components/slab";
 import { POOLS } from "@/lib/config";
 import type { Snapshot } from "@/lib/mirror";
 import { formatOdds, revealCard } from "@/lib/reveal";
+import { useHype } from "@/lib/elysium";
 
 /*
  * One read per pool, shared. The hero case, the live line and the pool
@@ -145,13 +146,14 @@ export function LiveCase() {
 
 /** One line of live truth under the hero copy. */
 export function LiveLine() {
+  const hype = useHype();
   const snap = useSnapshot(POOLS[0].slug);
   const p = snap?.pool;
   return (
     <p className="figure m-0 text-[12px]" style={{ color: "var(--faint)" }}>
       {p ? (
         <>
-          <span style={{ color: "var(--accent-lit)" }}>{p.priceSol} SOL</span> per pull ·{" "}
+          <span style={{ color: "var(--accent-lit)" }}>{hype(p.priceSol)}</span> per pull ·{" "}
           {p.activePositions} cards in the case · {p.pullCount} pulls so far
         </>
       ) : (
@@ -175,6 +177,7 @@ export function PoolCards() {
 }
 
 function PoolCard({ slug }: { slug: string }) {
+  const hype = useHype();
   const config = POOLS.find((p) => p.slug === slug)!;
   const snap = useSnapshot(slug);
   const p = snap?.pool;
@@ -196,7 +199,7 @@ function PoolCard({ slug }: { slug: string }) {
         </div>
       </div>
       <div className="grid grid-cols-3" style={{ borderTop: "1px solid var(--hairline)" }}>
-        <Fig k="Per pull" v={p ? `${p.priceSol} SOL` : "…"} lead />
+        <Fig k="Per pull" v={p ? hype(p.priceSol) : "…"} lead />
         <Fig k="Cards" v={p ? String(p.activePositions) : "…"} />
         <Fig k="Pulls" v={p ? String(p.pullCount) : "…"} />
       </div>

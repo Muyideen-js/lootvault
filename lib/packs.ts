@@ -56,7 +56,7 @@ const LIVE: PackEntry = {
 const UPCOMING: PackEntry[] = [
   { slug: "tcg-pack", name: "TCG Pack", creator: "lootvault", blurb: "Graded TCG slabs, tokenized and vaulted: one price, a random card, keep it or take the bid.", pack: "TCG\nPack", tone: "black", badges: ["Listed"], live: false },
   { slug: "token-pack", name: "Token Pack", creator: "lootvault", blurb: "A shelf of tokens, each position drawn at market value. Anyone can stock it and hold a position.", pack: "Token\nPack", tone: "black", badges: ["Own stock"], live: false },
-  { slug: "gold-pack", name: "Gold Pack", creator: "lootvault", blurb: "Top-grade slabs only. Every card in the case backed with real SOL.", pack: "Gold\nPack", tone: "gold", badges: ["LootVault"], live: false },
+  { slug: "gold-pack", name: "Gold Pack", creator: "lootvault", blurb: "Top-grade slabs only. Every card in the case backed in HYPE.", pack: "Gold\nPack", tone: "gold", badges: ["LootVault"], live: false },
   { slug: "pink-pack", name: "Bloom Pack", creator: "lootvault", blurb: "A community shop: holders stock it from whitelisted collections, everyone pulls.", pack: "Bloom\nPack", tone: "pink", badges: ["Listed"], live: false },
   { slug: "silver-pack", name: "Silver Pack", creator: "lootvault", blurb: "Mid-tier pulls with a standing buyback on every card.", pack: "Silver\nPack", tone: "silver", badges: ["LootVault"], live: false },
   { slug: "small-pool", name: "Small Pool Big Prize", creator: "lootvault", blurb: "Few cards, one big chase. Waiting on review before it lists.", pack: "Big\nPrize", tone: "black", badges: ["In review"], live: false },

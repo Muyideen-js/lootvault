@@ -13,6 +13,7 @@ import { Pack } from "@/components/site/art";
 import { LogoMark } from "@/components/logo";
 import { useSnapshot } from "@/components/site/home-live";
 import { PACKS, type PackEntry } from "@/lib/packs";
+import { useHype } from "@/lib/elysium";
 
 type Entry = PackEntry;
 const ALL = PACKS;
@@ -25,11 +26,12 @@ const TABS = [
 ] as const;
 
 function Card({ e, i }: { e: Entry; i: number }) {
+  const hype = useHype();
   const snap = useSnapshot();
   const p = e.live ? snap?.pool : undefined;
   const stats: [string, string][] = [
     [p ? `${p.activePositions}` : "—", "Items"],
-    [p ? `${(Number(p.totalBackingLamports) / 1e9).toFixed(0)} SOL` : "—", "Pool value"],
+    [p ? hype(Number(p.totalBackingLamports) / 1e9, 2) : "—", "Pool value"],
     [p ? `${p.pullCount}` : "—", "Pulls"],
   ];
   const body = (

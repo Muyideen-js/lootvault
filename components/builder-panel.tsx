@@ -3,49 +3,43 @@
 /**
  * The spec sheet, under the case.
  *
- * Everything the program says about this pool, in the units it stores:
+ * Everything the pool says about itself, values in HYPE at the live rate:
  * what it costs and why, the economics a request snapshots, the rules that
- * decide what a winner may do, and the accounts you would need to do all of
- * this yourself. It sits below the fold because a shopper does not need it
+ * decide what a winner may do, and where it runs. It sits below the fold because a shopper does not need it
  * and a developer will scroll for it.
  */
 
-import { useState } from "react";
-
-import type { PoolConfig } from "@/lib/config";
-import { PROGRAM_ID } from "@/lib/gacha/program";
+import { ELYSIUM, useHype } from "@/lib/elysium";
 import { sol } from "@/lib/gacha/price";
 import type { Snapshot } from "@/lib/mirror";
 
 const pct = (bps: number) => `${(bps / 100).toFixed(bps % 100 === 0 ? 0 : 2)}%`;
 const span = (s: number) => (s >= 3600 ? `${Math.round(s / 3600)}h` : `${Math.round(s / 60)}m`);
-const short = (k: string) => `${k.slice(0, 4)}…${k.slice(-4)}`;
-/** Deposit bounds as a range; a max past 100k SOL is "no cap" in practice. */
-const bounds = (min: string, max: string) => {
-  const lo = Number(min) / 1e9;
-  const hi = Number(max) / 1e9;
-  const fmt = (n: number) => (n >= 1 ? n.toFixed(n % 1 ? 1 : 0) : n.toFixed(3).replace(/0+$/, "").replace(/\.$/, ""));
-  return `${fmt(lo)} – ${hi >= 100_000 ? "no cap" : `${fmt(hi)} SOL`}`;
-};
 
-export function BuilderPanel({ config, snapshot }: { config: PoolConfig; snapshot: Snapshot | null }) {
+export function BuilderPanel({ snapshot }: { snapshot: Snapshot | null }) {
   const p = snapshot?.pool;
   const d = snapshot?.directory ?? null;
+  const hype = useHype();
+  /** Deposit bounds as a range; a max past 100k units is "no cap" in practice. */
+  const bounds = (min: string, max: string) => {
+    const hi = Number(max) / 1e9;
+    return `${hype(Number(min) / 1e9)} – ${hi >= 100_000 ? "no cap" : hype(hi)}`;
+  };
   return (
     <section>
       <div className="flex flex-wrap items-baseline justify-between gap-3 px-6 py-3 sm:px-8" style={{ borderBottom: "1px solid var(--hairline)" }}>
-        <span className="label">Read from the pool account · nothing configured here</span>
+        <span className="label">Read live from the pool · values in HYPE</span>
       </div>
 
       <div className="cells md:grid-cols-2 xl:[grid-template-columns:1fr_1fr_1fr_1.35fr]" style={{ borderInline: "none", borderTop: "none" }}>
         <Col label="Live">
-          <Row k="Price / pull" v={p ? `${p.priceSol} SOL` : "…"} lead />
-          <Row k="Expected value" v={p ? `${sol(BigInt(p.evLamports))} SOL` : "…"} hint="harmonic mean of active backings" />
+          <Row k="Price / pull" v={p ? hype(p.priceSol) : "…"} lead />
+          <Row k="Expected value" v={p ? hype(sol(BigInt(p.evLamports))) : "…"} hint="harmonic mean of active backings" />
           <Row k="Cards" v={p ? String(p.activePositions) : "…"} />
-          <Row k="Total backing" v={p ? `${sol(BigInt(p.totalBackingLamports), 2)} SOL` : "…"} />
+          <Row k="Total backing" v={p ? hype(sol(BigInt(p.totalBackingLamports))) : "…"} />
           <Row k="Pulls" v={p ? String(p.pullCount) : "…"} />
-          {d && <Row k="Volume" v={`${sol(BigInt(d.volumeLamports), 2)} SOL`} />}
-          <Row k="Fees to claim" v={p ? `${sol(BigInt(p.feesAccruedLamports))} SOL` : "…"} />
+          {d && <Row k="Volume" v={hype(sol(BigInt(d.volumeLamports)))} />}
+          <Row k="Fees to claim" v={p ? hype(sol(BigInt(p.feesAccruedLamports))) : "…"} />
         </Col>
 
         <Col label="Economics">
@@ -65,12 +59,11 @@ export function BuilderPanel({ config, snapshot }: { config: PoolConfig; snapsho
           <Row k="Refund after" v={p ? span(p.requestExpirySeconds) : "…"} hint="an undrawn pull can be cancelled" />
           <Row k="Pulls" v={p ? (p.acquisitionsPaused ? "Paused" : "Open") : "…"} />
           <div className="pt-3">
-            <span className="label">Accounts · click to copy</span>
+            <span className="label">Network</span>
           </div>
-          <Copy k="Pool" v={config.address} />
-          {p && <Copy k="Weight index" v={p.weightIndex} />}
-          {p && <Copy k="Creator" v={p.authority} />}
-          <Copy k="Program" v={PROGRAM_ID.toBase58()} />
+          <Row k="Chain" v={`${ELYSIUM.name} · ${ELYSIUM.chainId}`} />
+          <Row k="Gas" v={ELYSIUM.unit} />
+          <Row k="Pack contract" v="At launch" />
         </Col>
 
         <Col label="Pull it yourself">
@@ -86,7 +79,7 @@ await resolve(w, addr, pool, done, c, meta, "keep")`}
           </pre>
           <p className="m-0 mt-3 text-[12px] leading-[1.65]" style={{ color: "var(--muted)" }}>
             That is the whole integration, in <code className="figure text-[11px]">lib/gacha</code>. No API key: the
-            wallet signs and the program settles.{" "}
+            wallet signs and the contract settles.{" "}
             <a href="/docs" className="underline underline-offset-2">
               Protocol docs
             </a>
@@ -114,25 +107,5 @@ function Row({ k, v, hint, lead }: { k: string; v: string; hint?: string; lead?:
         {v}
       </span>
     </div>
-  );
-}
-
-function Copy({ k, v }: { k: string; v: string }) {
-  const [done, setDone] = useState(false);
-  return (
-    <button
-      onClick={async () => {
-        await navigator.clipboard.writeText(v).catch(() => {});
-        setDone(true);
-        setTimeout(() => setDone(false), 1000);
-      }}
-      className="flex w-full items-baseline justify-between gap-3 py-[5px] text-left text-[12.5px] transition-colors hover:text-[var(--accent-lit)]"
-      title={v}
-    >
-      <span style={{ color: "var(--muted)" }}>{k}</span>
-      <span className="figure" style={{ color: done ? "var(--accent-lit)" : "inherit" }}>
-        {done ? "Copied" : short(v)}
-      </span>
-    </button>
   );
 }

@@ -12,6 +12,7 @@ import { useEffect, useState } from "react";
 import { Pack, Slab, Tile } from "@/components/site/art";
 import { POOLS } from "@/lib/config";
 import type { Snapshot } from "@/lib/mirror";
+import { useHype } from "@/lib/elysium";
 
 /* ── Code ──────────────────────────────────────────────────── */
 
@@ -155,13 +156,13 @@ export function LiveShop() {
 }
 
 export function LiveTotals() {
+  const hype = useHype();
   const snap = useSnapshot();
   const p = snap?.pool;
-  const value = p ? (Number(p.totalBackingLamports) / 1e9).toFixed(2) : "—";
   const stats = [
     [p ? p.pullCount.toLocaleString("en-US") : "—", "Pulls settled"],
     [p ? `${p.activePositions}` : "—", "Cards in the case"],
-    [p ? `${value} SOL` : "—", "Pool value"],
+    [p ? hype(Number(p.totalBackingLamports) / 1e9) : "—", "Pool value"],
   ];
   return (
     <div className="panel" style={{ background: "var(--bg)" }}>
@@ -203,7 +204,7 @@ export function LiveTotals() {
 const WHO = [
   { title: "NFT projects", body: "Cut your own packs with the rarity you choose. Earn on your supply and make holders' NFTs liquid." },
   { title: "Private collectors", body: "Turn a personal collection into a shop. Stock it yourself, set the price, keep 75% of every fee." },
-  { title: "TCG collectors", body: "Sell graded slabs as pulls. Every card is vaulted, backed in SOL and settled on chain." },
+  { title: "TCG collectors", body: "Sell graded slabs as pulls. Every card is vaulted, backed in HYPE and settled on chain." },
   { title: "Projects adding gacha", body: "Bolt a provable pull machine onto an existing community: one pool, one page, no contract to write." },
 ];
 

@@ -12,6 +12,8 @@
  * art as the draw lands.
  */
 
+import { useHype } from "@/lib/elysium";
+
 export interface RevealCard {
   name: string;
   grade: string;
@@ -45,6 +47,7 @@ export function Slab({
   width?: number;
   className?: string;
 }) {
+  const hype = useHype();
   const band = BAND[card.rarity];
   return (
     <figure className={`m-0 flex flex-col gap-3 ${className}`} style={{ width, maxWidth: "100%" }}>
@@ -89,7 +92,7 @@ export function Slab({
             {card.rarity}
             {odds ? ` · ${odds}` : ""}
           </span>
-          <span className="figure text-[13px]">{card.priceSol} SOL</span>
+          <span className="figure text-[13px]">{hype(card.priceSol)}</span>
         </div>
         {cert && <span className="label">{cert}</span>}
       </figcaption>

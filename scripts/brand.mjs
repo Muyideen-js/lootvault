@@ -41,7 +41,7 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
   <text x="80" y="300" font-family="Arial, sans-serif" font-weight="800" font-size="74" fill="#ffffff" letter-spacing="-2">Pull a graded card.</text>
   <text x="80" y="390" font-family="Arial, sans-serif" font-weight="800" font-size="74" fill="#ffffff" letter-spacing="-2">Keep it, or take</text>
   <text x="80" y="480" font-family="Arial, sans-serif" font-weight="800" font-size="74" fill="#FF8700" letter-spacing="-2">the buyback.</text>
-  <text x="80" y="560" font-family="Courier New, monospace" font-size="22" fill="#929292">PROVABLE DRAWS · ON-CHAIN PACKS · SOLANA</text>
+  <text x="80" y="560" font-family="Courier New, monospace" font-size="22" fill="#929292">PROVABLE DRAWS · ON-CHAIN PACKS · ELYSIUM</text>
 </svg>`;
 await sharp(Buffer.from(og)).png().toFile(at("app/opengraph-image.png"));
 console.log("favicon.ico, apple-icon.png, opengraph-image.png written");

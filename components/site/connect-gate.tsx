@@ -7,11 +7,10 @@
 
 import { useState, type ReactNode } from "react";
 
-import { friendlyConnect } from "@/components/wallet-chip";
-import { connectWallet, useWalletOwner } from "@/lib/gacha/wallet";
+import { connectEvm, friendlyEvmError, useEvmAccount } from "@/lib/elysium";
 
 export function ConnectGate({ disconnected, connected }: { disconnected: ReactNode; connected: ReactNode }) {
-  const owner = useWalletOwner();
+  const owner = useEvmAccount();
   const [err, setErr] = useState<string | null>(null);
   if (owner) return <>{connected}</>;
   return (
@@ -24,7 +23,7 @@ export function ConnectGate({ disconnected, connected }: { disconnected: ReactNo
         type="button"
         onClick={() => {
           setErr(null);
-          void connectWallet().catch((e) => setErr(friendlyConnect(e)));
+          void connectEvm().catch((e) => setErr(friendlyEvmError(e)));
         }}
         className="btn-solid mt-6 px-5 py-[11px] text-[11.5px] leading-none"
       >

@@ -13,6 +13,7 @@
 import { SectionRule } from "@/components/section-rule";
 import type { PoolConfig } from "@/lib/config";
 import type { Snapshot } from "@/lib/mirror";
+import { useHype } from "@/lib/elysium";
 
 export function Storefront({
   config,
@@ -40,6 +41,7 @@ export function Storefront({
   /** A pack announced for launch: badged, and the live pool's figures are not its own. */
   upcoming?: boolean;
 }) {
+  const hype = useHype();
   const p = snapshot?.pool;
   const own = upcoming ? undefined : p;
   return (
@@ -87,9 +89,9 @@ export function Storefront({
                 </p>
               ) : p ? (
                 <p className="figure m-0 text-[24px] leading-none sm:mt-1.5 sm:text-[28px]" style={{ color: "var(--accent)" }}>
-                  {p.priceSol}
+                  {hype(p.priceSol).replace(" HYPE", "")}
                   <span className="ml-1.5 text-[12px]" style={{ color: "var(--faint)" }}>
-                    SOL
+                    HYPE
                   </span>
                 </p>
               ) : (

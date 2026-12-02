@@ -16,6 +16,7 @@ import { POOLS } from "@/lib/config";
 import { PACK_ART, PACKS } from "@/lib/packs";
 import type { Snapshot } from "@/lib/mirror";
 import { formatOdds, rarityOf } from "@/lib/reveal";
+import { useHype } from "@/lib/elysium";
 
 export type Tab = "packs" | "inside";
 
@@ -94,6 +95,7 @@ export function SideTabs({
 }
 
 function PackList({ selected, onSelect, locked }: { selected: string; onSelect: (slug: string) => void; locked: boolean }) {
+  const hype = useHype();
   // On /packs?pack=<slug> an announced pack is open; the live rows are not.
   const pack = useSearchParams().get("pack");
   const [quotes, setQuotes] = useState<Record<string, { price: string; cards: number }>>({});
@@ -144,7 +146,7 @@ function PackList({ selected, onSelect, locked }: { selected: string; onSelect: 
                 <span className="label">{q ? `${q.cards} cards` : "…"}</span>
               </span>
               <span className="figure shrink-0 text-[12.5px]" style={{ color: on ? "var(--accent-lit)" : "var(--text)" }}>
-                {q ? `${q.price} SOL` : "…"}
+                {q ? hype(q.price) : "…"}
               </span>
             </Link>
             ) : (
@@ -161,7 +163,7 @@ function PackList({ selected, onSelect, locked }: { selected: string; onSelect: 
                 <span className="label">{q ? `${q.cards} cards` : "…"}</span>
               </span>
               <span className="figure shrink-0 text-[12.5px]" style={{ color: on ? "var(--accent-lit)" : "var(--text)" }}>
-                {q ? `${q.price} SOL` : "…"}
+                {q ? hype(q.price) : "…"}
               </span>
             </button>
             )}
@@ -203,6 +205,7 @@ function PackList({ selected, onSelect, locked }: { selected: string; onSelect: 
  * into the full contents.
  */
 function Chase({ snapshot, onSeeAll }: { snapshot: Snapshot | null; onSeeAll: () => void }) {
+  const hype = useHype();
   if (!snapshot) return null;
   const active = snapshot.cards.filter((c) => c.status === "active");
   if (active.length === 0) return null;
@@ -229,7 +232,7 @@ function Chase({ snapshot, onSeeAll }: { snapshot: Snapshot | null; onSeeAll: ()
             {formatOdds(top.odds)} of pulls
           </p>
         </div>
-        <span className="figure shrink-0 text-[13px]">{top.backingSol}</span>
+        <span className="figure shrink-0 text-[13px]">{hype(top.backingSol)}</span>
       </div>
     </div>
   );

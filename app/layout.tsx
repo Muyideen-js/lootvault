@@ -3,14 +3,13 @@ import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 
 import { Chrome } from "@/components/site/chrome";
-import { IS_DEVNET } from "@/lib/cluster";
 import "./globals.css";
 
 /* The app's two faces: Geist for prose and headings, Geist Mono for every
    label, figure and control. Same pairing as opengacha.io. */
 
 const DESCRIPTION =
-  "LootVault: pull a real graded card from an on-chain pack, then keep it or take the buyback. Provable draws on Solana.";
+  "LootVault: pull a real graded card from an on-chain pack, then keep it or take the buyback. Provable draws on Elysium.";
 
 /* Where this storefront lives, for absolute share-card URLs: set
    NEXT_PUBLIC_SITE_URL on your host; Vercel's own URL is the fallback, and a
@@ -43,16 +42,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
       </head>
       <body className="antialiased">
-        {/* Devnet only: say so on every page, and say how to get in. */}
-        {IS_DEVNET && (
-          <p className="label m-0 px-4 py-2 text-center" style={{ borderBottom: "1px solid var(--line)" }}>
-            Live on Solana devnet · pulls use test SOL · get SOL at{" "}
-            <a href="https://faucet.solana.com" target="_blank" rel="noreferrer" style={{ color: "var(--accent)" }}>
-              faucet.solana.com
-            </a>{" "}
-            · set your wallet to Solana Devnet (Phantom: Developer Settings, Testnet Mode)
-          </p>
-        )}
+        {/* Before launch: say where we are, and what works today. */}
+        <p className="label m-0 px-4 py-2 text-center" style={{ borderBottom: "1px solid var(--line)" }}>
+          LootVault on <span style={{ color: "var(--accent)" }}>Elysium</span> · free pulls live on every pack · paid pulls
+          in HYPE open at launch
+        </p>
         <Chrome>{children}</Chrome>
       </body>
     </html>

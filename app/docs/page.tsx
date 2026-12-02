@@ -7,25 +7,10 @@ import type { ReactNode } from "react";
 
 export const metadata: Metadata = { title: "Docs · LootVault" };
 
-/* The manual ships in the repo as docs/OPENGACHA.md. It is read at build
-   time, renamed to LootVault, and its links to the protocol's own site are
-   pointed at this site's pages. */
+/* The guide ships in the repo as docs/LOOTVAULT.md and is read at build
+   time. (docs/OPENGACHA.md is the engine's developer manual, for the repo.) */
 function manual(): string {
-  return readFileSync(join(process.cwd(), "docs", "OPENGACHA.md"), "utf8")
-    .replace(/\r\n/g, "\n")
-    // Drop the repo-copy note, the contents list and the rule under it: the
-    // page has its own sidebar.
-    .replace(/\nThis is the documentation at[\s\S]*?\n---\n/, "\n")
-    .replace(/([.:!?]\s+)NFW\b/g, "$1The protocol")
-    .replace(/\[([^\]]*)\]\(https:\/\/www\.opengacha\.io\/?([^)]*)\)/g, (_, _t, p: string) => {
-      const path = `/${p}`.replace(/\/$/, "") || "/";
-      return `[lootvault${path === "/" ? "" : path}](${path})`;
-    })
-    .replace(/opengacha\.io\/(create|manage)/g, "/$1")
-    .replace(/Open Gacha Protocol/g, "LootVault")
-    .replace(/Open Gacha|OpenGacha/g, "LootVault")
-    .replace(/nfw\.fun/g, "LootVault")
-    .replace(/\bNFW\b/g, "the protocol");
+  return readFileSync(join(process.cwd(), "docs", "LOOTVAULT.md"), "utf8").replace(/\r\n/g, "\n");
 }
 
 const slug = (s: string) =>

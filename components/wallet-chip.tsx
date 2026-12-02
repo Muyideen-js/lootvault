@@ -3,24 +3,23 @@
 /**
  * The wallet in the rail: the invitation, or the identity. Connected, the
  * chip reads as a cert number — because that is what an address is here —
- * and opens a menu with the whole of it, a copy, and the way out.
+ * and opens a menu with the whole of it, a copy, and the way out. Any EVM
+ * wallet, put on Elysium as it connects (lib/elysium).
  */
 
 import { useEffect, useRef, useState } from "react";
 
-import { connectWallet, disconnectWallet, restoreWallet, useWalletOwner } from "@/lib/gacha/wallet";
+import { connectEvm, disconnectEvm, friendlyEvmError, useEvmAccount, useRestoreEvm } from "@/lib/elysium";
 
 export function WalletChip() {
-  const owner = useWalletOwner();
+  const owner = useEvmAccount();
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [connectError, setConnectError] = useState<string | null>(null);
   const ref = useRef<HTMLDivElement>(null);
 
   // The first mount asks the wallet for the session it already trusts.
-  useEffect(() => {
-    void restoreWallet();
-  }, []);
+  useRestoreEvm();
 
   useEffect(() => {
     if (!open) return;
@@ -44,7 +43,7 @@ export function WalletChip() {
         <button
           onClick={() => {
             setConnectError(null);
-            void connectWallet().catch((e) => setConnectError(friendlyConnect(e)));
+            void connectEvm().catch((e) => setConnectError(friendlyEvmError(e)));
           }}
           className="btn-solid px-4 py-[9px] text-[11.5px]"
         >
@@ -63,7 +62,7 @@ export function WalletChip() {
     );
   }
 
-  const address = owner.toBase58();
+  const address = owner;
   const item =
     "flex w-full items-center px-3 py-2 text-left text-[12.5px] transition-colors hover:bg-[var(--cell)]";
   return (
@@ -81,7 +80,7 @@ export function WalletChip() {
         style={{ border: "1px solid var(--line)", color: "var(--muted)" }}
       >
         <span className="size-[6px] rounded-full" style={{ background: "var(--uncommon)" }} aria-hidden />
-        {address.slice(0, 4)}…{address.slice(-4)}
+        {address.slice(0, 6)}…{address.slice(-4)}
       </button>
       {open && (
         <div
@@ -110,7 +109,7 @@ export function WalletChip() {
             style={{ color: "var(--accent-lit)" }}
             onClick={async () => {
               setOpen(false);
-              await disconnectWallet();
+              disconnectEvm();
             }}
           >
             Disconnect
@@ -121,10 +120,3 @@ export function WalletChip() {
   );
 }
 
-/** Why a connect did nothing, said plainly instead of swallowed. */
-export function friendlyConnect(e: unknown): string {
-  const msg = e instanceof Error ? e.message : String(e);
-  if (/No Solana wallet/i.test(msg)) return "No Solana wallet found in this browser. Install Phantom, or open this page in a browser with a wallet.";
-  if (/User rejected|rejected the request|declined/i.test(msg)) return "You closed the wallet prompt.";
-  return msg;
-}

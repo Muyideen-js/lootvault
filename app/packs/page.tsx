@@ -134,7 +134,7 @@ function Packs({ slug, onPick, upcoming }: { slug: string; onPick: (s: string) =
       error={play.error}
       aside={<SideTabs selected={slug} onSelect={onPick} snapshot={snapshot} locked={ripping} tab={tab} onTab={setTab} />}
       asideWide={tab === "inside"}
-      sheet={<BuilderPanel config={config} snapshot={snapshot} />}
+      sheet={<BuilderPanel snapshot={snapshot} />}
       upcoming={!!upcoming}
       stage={
         <>
@@ -172,8 +172,8 @@ function Packs({ slug, onPick, upcoming }: { slug: string; onPick: (s: string) =
             <p className="m-0 text-[12.5px] leading-[1.55]" style={{ color: "var(--muted)" }}>
               {demo
                 ? upcoming
-                  ? "Free pull: a random card from the live LootVault pool, while this pack gets ready for launch. No wallet, no SOL."
-                  : "Free pull: a random card from the real pool, same odds as a paid pull. No wallet, no SOL."
+                  ? "Free pull: a random card from the live LootVault pool, while this pack gets ready for launch. No wallet, nothing to pay."
+                  : "Free pull: a random card from the real pool, same odds as a paid pull. No wallet, nothing to pay."
                 : stage === "waiting"
                   ? "Your pull is on chain. The draw lands in a few seconds and is verifiable."
                   : "Drawn. Decide what happens to the card."}

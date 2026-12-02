@@ -76,7 +76,7 @@ function Reel({ slug, onPick }: { slug: string; onPick: (s: string) => void }) {
       error={play.error}
       aside={<SideTabs selected={slug} onSelect={onPick} snapshot={snapshot} locked={spinning} tab={tab} onTab={setTab} />}
       asideWide={tab === "inside"}
-      sheet={<BuilderPanel config={config} snapshot={snapshot} />}
+      sheet={<BuilderPanel snapshot={snapshot} />}
       stage={
         <>
           {/* Remounted after each landing so the next pull starts from a
@@ -123,7 +123,7 @@ function Reel({ slug, onPick }: { slug: string; onPick: (s: string) => void }) {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <p className="m-0 text-[12.5px] leading-[1.55]" style={{ color: "var(--muted)" }}>
               {demo
-                ? "Free spin: a random card from the real pool, same odds as a paid pull. No wallet, no SOL."
+                ? "Free spin: a random card from the real pool, same odds as a paid pull. No wallet, nothing to pay."
                 : stage === "waiting"
                   ? "Your pull is on chain. The reel lands when the draw does."
                   : "Drawn. Decide what happens to the card."}

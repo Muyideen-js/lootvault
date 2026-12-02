@@ -14,8 +14,10 @@ import { useMemo, useState } from "react";
 import { BAND } from "@/components/slab";
 import type { CardJson, PoolJson } from "@/lib/mirror";
 import { RARITY_ORDER, formatOdds, rarityOf, type Rarity } from "@/lib/reveal";
+import { useHype } from "@/lib/elysium";
 
 export function PoolShelf({ pool, cards, wide = false }: { pool: PoolJson; cards: CardJson[]; wide?: boolean }) {
+  const hype = useHype();
   const [filter, setFilter] = useState<Rarity | "all">("all");
   const [view, setView] = useState<"list" | "grid">("list");
   const ev = BigInt(pool.evLamports);
@@ -42,7 +44,7 @@ export function PoolShelf({ pool, cards, wide = false }: { pool: PoolJson; cards
         className="flex items-center justify-between gap-2 px-5 py-2.5"
         style={{ borderBottom: "1px solid var(--hairline)" }}
       >
-        <span className="label">Best backed first · SOL</span>
+        <span className="label">Best backed first · HYPE</span>
         <div className="flex gap-1">
           {(["list", "grid"] as const).map((v) => (
             <button
@@ -90,7 +92,7 @@ export function PoolShelf({ pool, cards, wide = false }: { pool: PoolJson; cards
                   {c.rarity} · {formatOdds(c.odds)}
                 </span>
               </span>
-              <span className="figure shrink-0 text-[12.5px]">{c.backingSol}</span>
+              <span className="figure shrink-0 text-[12.5px]">{hype(c.backingSol)}</span>
             </li>
           ))}
         </ul>
@@ -106,7 +108,7 @@ export function PoolShelf({ pool, cards, wide = false }: { pool: PoolJson; cards
                 <span className="label" style={{ color: BAND[c.rarity] }}>
                   {formatOdds(c.odds)}
                 </span>
-                <span className="figure text-[12px]">{c.backingSol}</span>
+                <span className="figure text-[12px]">{hype(c.backingSol)}</span>
               </span>
             </div>
           ))}
