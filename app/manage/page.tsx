@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { ConnectGate } from "@/components/site/connect-gate";
+import { TypeHeading } from "@/components/site/type-heading";
 
 export const metadata: Metadata = { title: "Manage · LootVault" };
 
@@ -9,7 +10,7 @@ export default function Manage() {
     <div className="mx-3.5" style={{ borderInline: "1px solid var(--hairline)", borderBottom: "1px solid var(--hairline)" }}>
       <main className="frame mx-auto min-h-[calc(100vh-62px)] max-w-[1152px]">
         <div className="px-8 py-10" style={{ borderBottom: "1px dashed var(--line)" }}>
-          <h1 className="heading m-0 text-[24px]">Pools.</h1>
+          <TypeHeading as="h1" text="Pools." className="heading m-0 text-[24px]" />
           <p className="m-0 mt-4 text-[13px]" style={{ color: "var(--muted)" }}>
             Every pool this wallet holds the authority for, read from the chain.
           </p>

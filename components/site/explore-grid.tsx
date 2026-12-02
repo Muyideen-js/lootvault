@@ -2,8 +2,8 @@
 
 /**
  * The Explore directory: tabs, search, sort and the pool grid. The live
- * pool reads its numbers from the chain; the other slots are labelled
- * samples of what a launched pool's card looks like, with no figures.
+ * pool reads its numbers from the chain; the other slots are demo pools,
+ * badged "Demo", with demo figures (shown before launch).
  */
 
 import Link from "next/link";
@@ -25,6 +25,8 @@ interface Entry {
   tone: PackTone;
   badges: Badge[];
   live: boolean;
+  /** Demo figures for the sample pools: items, pool value (SOL), pulls. */
+  demo?: [number, number, number];
 }
 
 const LIVE: Entry = {
@@ -39,14 +41,14 @@ const LIVE: Entry = {
 };
 
 const SAMPLES: Entry[] = [
-  { slug: "tcg-pack", name: "TCG Pack", creator: "lootvault", blurb: "Graded TCG slabs, tokenized and vaulted: one price, a random card, keep it or take the bid.", pack: "TCG\nPack", tone: "black", badges: ["Listed"], live: false },
-  { slug: "token-pack", name: "Token Pack", creator: "lootvault", blurb: "A shelf of tokens, each position drawn at market value. Anyone can stock it and hold a position.", pack: "Token\nPack", tone: "black", badges: ["Own stock"], live: false },
-  { slug: "gold-pack", name: "Gold Pack", creator: "your-project", blurb: "Top-grade slabs only. Every card in the case backed with real SOL.", pack: "Gold\nPack", tone: "gold", badges: ["LootVault"], live: false },
-  { slug: "pink-pack", name: "Bloom Pack", creator: "your-project", blurb: "A community shop: holders stock it from whitelisted collections, everyone pulls.", pack: "Bloom\nPack", tone: "pink", badges: ["Listed"], live: false },
-  { slug: "silver-pack", name: "Silver Pack", creator: "your-project", blurb: "Mid-tier pulls with a standing buyback on every card.", pack: "Silver\nPack", tone: "silver", badges: ["LootVault"], live: false },
-  { slug: "small-pool", name: "Small Pool Big Prize", creator: "your-project", blurb: "Few cards, one big chase. Waiting on review before it lists.", pack: "Big\nPrize", tone: "black", badges: ["In review"], live: false },
-  { slug: "cream-pack", name: "Cream Pack", creator: "your-project", blurb: "A collector's own stock, sold the way a shop does.", pack: "Cream\nPack", tone: "cream", badges: ["Own stock"], live: false },
-  { slug: "nft-pack-2", name: "NFT Pack", creator: "your-project", blurb: "Any collection the pool admits, one price, a random pull.", pack: "NFT\nPack", tone: "black", badges: ["Listed"], live: false },
+  { slug: "tcg-pack", name: "TCG Pack", creator: "lootvault", blurb: "Graded TCG slabs, tokenized and vaulted: one price, a random card, keep it or take the bid.", pack: "TCG\nPack", tone: "black", badges: ["Listed"], live: false, demo: [48, 62, 1284] },
+  { slug: "token-pack", name: "Token Pack", creator: "lootvault", blurb: "A shelf of tokens, each position drawn at market value. Anyone can stock it and hold a position.", pack: "Token\nPack", tone: "black", badges: ["Own stock"], live: false, demo: [60, 18, 412] },
+  { slug: "gold-pack", name: "Gold Pack", creator: "your-project", blurb: "Top-grade slabs only. Every card in the case backed with real SOL.", pack: "Gold\nPack", tone: "gold", badges: ["LootVault"], live: false, demo: [24, 96, 233] },
+  { slug: "pink-pack", name: "Bloom Pack", creator: "your-project", blurb: "A community shop: holders stock it from whitelisted collections, everyone pulls.", pack: "Bloom\nPack", tone: "pink", badges: ["Listed"], live: false, demo: [71, 31, 957] },
+  { slug: "silver-pack", name: "Silver Pack", creator: "your-project", blurb: "Mid-tier pulls with a standing buyback on every card.", pack: "Silver\nPack", tone: "silver", badges: ["LootVault"], live: false, demo: [55, 22, 388] },
+  { slug: "small-pool", name: "Small Pool Big Prize", creator: "your-project", blurb: "Few cards, one big chase. Waiting on review before it lists.", pack: "Big\nPrize", tone: "black", badges: ["In review"], live: false, demo: [9, 40, 61] },
+  { slug: "cream-pack", name: "Cream Pack", creator: "your-project", blurb: "A collector's own stock, sold the way a shop does.", pack: "Cream\nPack", tone: "cream", badges: ["Own stock"], live: false, demo: [33, 14, 145] },
+  { slug: "nft-pack-2", name: "NFT Pack", creator: "your-project", blurb: "Any collection the pool admits, one price, a random pull.", pack: "NFT\nPack", tone: "black", badges: ["Listed"], live: false, demo: [87, 53, 1702] },
 ];
 
 const ALL = [LIVE, ...SAMPLES];
@@ -58,17 +60,17 @@ const TABS = [
   { k: "own", label: "LootVault only", test: (e: Entry) => e.badges.includes("LootVault") || e.badges.includes("Own stock") },
 ] as const;
 
-function Card({ e }: { e: Entry }) {
+function Card({ e, i }: { e: Entry; i: number }) {
   const snap = useSnapshot();
   const p = e.live ? snap?.pool : undefined;
   const stats: [string, string][] = [
-    [p ? `${p.activePositions}` : "—", "Items"],
-    [p ? `${(Number(p.totalBackingLamports) / 1e9).toFixed(0)} SOL` : "—", "Pool value"],
-    [p ? `${p.pullCount}` : "—", "Pulls"],
+    [p ? `${p.activePositions}` : e.demo ? `${e.demo[0]}` : "—", "Items"],
+    [p ? `${(Number(p.totalBackingLamports) / 1e9).toFixed(0)} SOL` : e.demo ? `${e.demo[1]} SOL` : "—", "Pool value"],
+    [p ? `${p.pullCount}` : e.demo ? e.demo[2].toLocaleString("en-US") : "—", "Pulls"],
   ];
   const body = (
     <>
-      <div className="relative flex h-[270px] items-center justify-center" style={{ background: "var(--surface)" }}>
+      <div className="relative flex h-[270px] items-end justify-center pb-5" style={{ background: "var(--surface)" }}>
         <span className="absolute left-3 top-3 flex gap-1.5">
           {e.badges.map((b) => (
             <span
@@ -82,11 +84,11 @@ function Card({ e }: { e: Entry }) {
         </span>
         {!e.live && (
           <span className="label absolute right-3 top-3 px-1.5 py-1 text-[8.5px]" style={{ border: "1px solid var(--line)" }}>
-            Sample
+            Demo
           </span>
         )}
-        <div className="transition-transform duration-300 group-hover:-translate-y-1">
-          <Pack label={e.pack} tone={e.tone} width={140} />
+        <div className="transition-transform duration-500 [transition-timing-function:var(--ease)] group-hover:-translate-y-2 group-hover:rotate-[-3deg] group-hover:scale-[1.04]" style={{ filter: "drop-shadow(0 18px 24px rgba(0,0,0,.55))" }}>
+          <Pack label={e.pack} tone={e.tone} width={124} />
         </div>
       </div>
       <div className="px-5 py-5">
@@ -117,14 +119,12 @@ function Card({ e }: { e: Entry }) {
       </div>
     </>
   );
-  return e.live ? (
-    <Link href="/packs" className="group block" style={{ background: "var(--bg)" }}>
+  // Every card opens the live pull screen: the sample pools are dressing
+  // for the directory, the devnet pool behind /packs is the real one.
+  return (
+    <Link href="/packs" className="stagein group block" style={{ background: "var(--bg)", ["--i" as string]: i }}>
       {body}
     </Link>
-  ) : (
-    <div className="group" style={{ background: "var(--bg)" }}>
-      {body}
-    </div>
   );
 }
 
@@ -170,8 +170,8 @@ export function ExploreGrid() {
       </div>
       {list.length ? (
         <div className="grid gap-px sm:grid-cols-2 lg:grid-cols-3" style={{ background: "var(--hairline)" }}>
-          {list.map((e) => (
-            <Card key={e.slug} e={e} />
+          {list.map((e, i) => (
+            <Card key={`${tab}-${e.slug}`} e={e} i={i} />
           ))}
         </div>
       ) : (

@@ -10,6 +10,8 @@ import {
   WhoItsFor,
 } from "@/components/site/home-live";
 import { DOCS_URL } from "@/components/site/site-nav";
+import { HeroFloaters, type Floater } from "@/components/site/hero-floaters";
+import { TypeHeading } from "@/components/site/type-heading";
 
 /**
  * The protocol site's front page, in the drafting frame: an outer hairline
@@ -27,55 +29,15 @@ function Corners() {
   );
 }
 
-const FLOATERS = [
-  {
-    el: <Slab hue={40} grade="10" width={86} />,
-    cls: "left-[3%] top-[6%]",
-    r: -8,
-    d: 0,
-  },
-  {
-    el: <Tile variant={0} size={58} />,
-    cls: "left-[13%] top-[13%]",
-    r: 8,
-    d: 1.2,
-  },
-  {
-    el: <Pack label={"TCG\nPack"} width={92} />,
-    cls: "left-[1%] top-[42%]",
-    r: 10,
-    d: 2.1,
-  },
-  {
-    el: <Slab hue={200} grade="9.5" width={62} />,
-    cls: "left-[8%] top-[70%]",
-    r: -4,
-    d: 0.6,
-  },
-  {
-    el: <Tile variant={1} size={58} />,
-    cls: "right-[14%] top-[14%]",
-    r: -10,
-    d: 1.6,
-  },
-  {
-    el: <Slab hue={280} grade="10" width={84} />,
-    cls: "right-[3%] top-[8%]",
-    r: 10,
-    d: 0.3,
-  },
-  {
-    el: <Pack label={"NFT\nPack"} width={86} />,
-    cls: "right-[2%] top-[44%]",
-    r: -8,
-    d: 2.4,
-  },
-  {
-    el: <Slab hue={120} grade="9" width={66} />,
-    cls: "right-[9%] top-[71%]",
-    r: 6,
-    d: 1,
-  },
+const FLOATERS: Floater[] = [
+  { el: <Slab hue={30} width={104} />, cls: "left-[3%] top-[5%]", r: -9, d: 0, z: 0.9 },
+  { el: <Tile variant={0} size={62} />, cls: "left-[15%] top-[12%]", r: 8, d: 1.2, z: 0.4 },
+  { el: <Pack label={"TCG\nPack"} width={92} />, cls: "left-[1%] top-[42%]", r: 10, d: 2.1, z: 0.6 },
+  { el: <Slab hue={200} width={80} />, cls: "left-[9%] top-[68%]", r: -5, d: 0.6, z: 0.35 },
+  { el: <Tile variant={1} size={62} />, cls: "right-[15%] top-[13%]", r: -10, d: 1.6, z: 0.45 },
+  { el: <Slab hue={280} width={104} />, cls: "right-[3%] top-[6%]", r: 10, d: 0.3, z: 1 },
+  { el: <Pack label={"NFT\nPack"} width={86} />, cls: "right-[2%] top-[45%]", r: -8, d: 2.4, z: 0.55 },
+  { el: <Slab hue={120} width={84} />, cls: "right-[10%] top-[69%]", r: 6, d: 1, z: 0.3 },
 ];
 
 function Flow({
@@ -234,25 +196,7 @@ export default function Home() {
             <div className="absolute inset-0">
               <BinaryRain />
             </div>
-            <div className="pointer-events-none absolute inset-0 hidden md:block">
-              {FLOATERS.map((f, i) => (
-                <div
-                  key={i}
-                  className={`absolute ${f.cls}`}
-                  style={{ transform: `rotate(${f.r}deg)` }}
-                >
-                  <div
-                    className="anim"
-                    style={{
-                      animation: `hover-float ${7 + (i % 3)}s ease-in-out ${-f.d}s infinite`,
-                      filter: "drop-shadow(0 18px 28px rgba(0,0,0,.6))",
-                    }}
-                  >
-                    {f.el}
-                  </div>
-                </div>
-              ))}
-            </div>
+            <HeroFloaters items={FLOATERS} />
             <div className="relative flex flex-col items-center px-6 py-24 text-center sm:py-28">
               <span
                 className="label flex items-center gap-2 px-3 py-2"
@@ -325,7 +269,7 @@ export default function Home() {
                 className="px-10 py-12"
                 style={{ borderLeft: i ? "1px dashed var(--line)" : undefined }}
               >
-                <h2 className="heading m-0 text-[26px]">{t}</h2>
+                <TypeHeading text={t} delay={i * 220} className="heading m-0 text-[26px]" />
                 <p
                   className="m-0 mt-5 text-[15px] leading-[1.85]"
                   style={{ color: "var(--muted)" }}
@@ -341,9 +285,7 @@ export default function Home() {
           <SectionRule label="The deal" />
           <section className="grid lg:grid-cols-[380px_minmax(0,1fr)]">
             <div className="px-10 py-12">
-              <h2 className="heading m-0 text-[24px]">
-                Keep 75% of every fee.
-              </h2>
+              <TypeHeading text="Keep 75% of every fee." className="heading m-0 text-[24px]" />
               <p
                 className="m-0 mt-4 text-[14px] leading-[1.75]"
                 style={{ color: "var(--muted)" }}
@@ -433,7 +375,7 @@ export default function Home() {
               style={{ borderTop: i ? "1px solid var(--hairline)" : undefined }}
             >
               <div>
-                <h3 className="heading m-0 text-[20px]">{w.t}</h3>
+                <TypeHeading as="h3" text={w.t} className="heading m-0 text-[20px]" />
                 <p
                   className="m-0 mt-4 text-[14px] leading-[1.75]"
                   style={{ color: "var(--muted)" }}
@@ -521,9 +463,7 @@ export default function Home() {
 
           <SectionRule label="Who it's for" />
           <section className="px-10 py-14">
-            <h2 className="heading m-0 mb-10 text-center text-[32px]">
-              Any collection can sell pulls.
-            </h2>
+            <TypeHeading text="Any collection can sell pulls." speed={34} className="heading m-0 mb-10 text-center text-[32px]" />
             <WhoItsFor />
             <p
               className="m-0 mt-8 text-center text-[12px]"
@@ -537,9 +477,7 @@ export default function Home() {
       </div>
 
       <section className="px-6 py-24 text-center">
-        <h2 className="heading m-0 text-[clamp(30px,4vw,40px)]">
-          One wizard, four steps, about 0.2 SOL.
-        </h2>
+        <TypeHeading text="One wizard, four steps, about 0.2 SOL." speed={30} className="heading m-0 text-[clamp(30px,4vw,40px)]" />
         <p className="m-0 mt-4 text-[14px]" style={{ color: "var(--muted)" }}>
           Your pool, your authority, your 75%, from the first block.
         </p>

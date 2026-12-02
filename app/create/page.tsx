@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { ConnectGate } from "@/components/site/connect-gate";
+import { TypeHeading } from "@/components/site/type-heading";
 
 export const metadata: Metadata = { title: "Create · LootVault" };
 
@@ -32,7 +33,7 @@ export default function Create() {
         </aside>
         <section>
           <div className="px-8 py-10" style={{ borderBottom: "1px dashed var(--line)" }}>
-            <h1 className="heading m-0 text-[24px]">Connect and sign to create.</h1>
+            <TypeHeading as="h1" text="Connect and sign to create." speed={30} className="heading m-0 text-[24px]" />
             <p className="m-0 mt-4 text-[13px]" style={{ color: "var(--muted)" }}>
               A pool commits this wallet as its authority. Connect, link X, sign, and the wizard opens.
             </p>

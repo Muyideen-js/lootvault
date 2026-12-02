@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { TypeHeading } from "@/components/site/type-heading";
 
 /** The shared frame for Terms and Privacy: a title, a date, numbered sections. */
 export function Legal({ title, sections }: { title: string; sections: [string, ReactNode][] }) {
@@ -6,7 +7,7 @@ export function Legal({ title, sections }: { title: string; sections: [string, R
     <div className="mx-3.5" style={{ borderInline: "1px solid var(--hairline)", borderBottom: "1px solid var(--hairline)" }}>
       <main className="frame mx-auto max-w-[1152px]">
         <div className="px-8 py-10" style={{ borderBottom: "1px dashed var(--line)" }}>
-          <h1 className="heading m-0 text-[24px]">{title}</h1>
+          <TypeHeading as="h1" text={title} className="heading m-0 text-[24px]" />
           <p className="label m-0 mt-4">Demo data shown before launch</p>
         </div>
         <div className="mx-auto max-w-[720px] px-8 py-12">
