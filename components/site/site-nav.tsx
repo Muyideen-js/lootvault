@@ -2,8 +2,9 @@
 
 /**
  * The protocol site's bar: full width at the top of the page, then a
- * floating card once you scroll. Logo left, sections in the middle, theme,
- * docs and the wallet on the right.
+ * floating card once you scroll. Logo left, sections in the middle with
+ * the Storefront lit up (the no-wallet way in), then the CA, theme, docs
+ * and the wallet on the right.
  */
 
 import Link from "next/link";
@@ -13,6 +14,7 @@ import { useEffect, useState } from "react";
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { WalletChip } from "@/components/wallet-chip";
+import { CAPill } from "@/components/site/ca";
 
 export const SITE_NAV = [
   ["/explore", "Explore", false],
@@ -58,8 +60,14 @@ export function SiteNav() {
         </Link>
 
         <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 md:flex" aria-label="Main">
-          {SITE_NAV.map(([href, label]) => {
+          {SITE_NAV.map(([href, label, store]) => {
             const on = path === href;
+            if (store)
+              return (
+                <Link key={href} href={href} className="store-cta ml-2" title="Pull a pack, no wallet needed to look around">
+                  Storefront <span className="store-tag">No wallet</span> <span aria-hidden>↗</span>
+                </Link>
+              );
             return (
               <Link
                 key={href}
@@ -74,15 +82,24 @@ export function SiteNav() {
           })}
         </nav>
 
-        <div className="ml-auto flex shrink-0 items-center gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+          {/* wrappers own visibility: .store-cta and .btn-corner set their own display */}
+          <span className="md:hidden">
+            <Link href="/store" className="store-cta">
+              Storefront
+            </Link>
+          </span>
+          {!scrolled && <CAPill />}
           <ThemeToggle />
-          <a href={DOCS_URL} className="btn-corner hidden px-4 py-[9px] text-[11px] leading-none sm:inline-flex">
-            <span className="c c-tl" aria-hidden />
-            <span className="c c-tr" aria-hidden />
-            <span className="c c-bl" aria-hidden />
-            <span className="c c-br" aria-hidden />
-            Docs
-          </a>
+          <span className="hidden sm:block">
+            <a href={DOCS_URL} className="btn-corner px-4 py-[9px] text-[11px] leading-none sm:inline-flex">
+              <span className="c c-tl" aria-hidden />
+              <span className="c c-tr" aria-hidden />
+              <span className="c c-bl" aria-hidden />
+              <span className="c c-br" aria-hidden />
+              Docs
+            </a>
+          </span>
           <WalletChip />
           <button
             onClick={() => setOpen((v) => !v)}

@@ -512,3 +512,56 @@ body {
   from { opacity: 0; transform: translateX(var(--from, 0)) translateY(30px) rotate(calc(var(--rot, 0deg) + 18deg)) scale(0.85); }
 }
 @media (prefers-reduced-motion: reduce) { .floater-in { animation: none; } }
+
+/* The Storefront button in the site bar: the no-wallet way in, so it is the
+   one control that moves. An orange light sweeps its border, a soft glow
+   breathes under it. */
+@property --store-a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.store-cta {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 4px;
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+  font-size: 13.5px;
+  font-weight: 600;
+  animation: store-glow 2.6s ease-in-out infinite;
+  transition: transform var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.store-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--store-a), color-mix(in srgb, var(--accent) 35%, transparent) 0 55%, var(--accent) 75%, #ffd9a3 85%, color-mix(in srgb, var(--accent) 35%, transparent) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: store-spin 2.8s linear infinite;
+}
+.store-cta:hover { transform: translateY(-1px); background: color-mix(in srgb, var(--accent) 20%, var(--bg)); }
+.store-cta .store-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 5px;
+  border-radius: 2px;
+  background: var(--accent);
+  color: #120800;
+}
+@keyframes store-spin { to { --store-a: 360deg; } }
+@keyframes store-glow {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent); }
+  50% { box-shadow: 0 0 22px 2px color-mix(in srgb, var(--accent) 38%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .store-cta, .store-cta::before { animation: none; }
+}

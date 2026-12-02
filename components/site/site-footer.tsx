@@ -92,7 +92,7 @@ export function SiteFooter() {
             </div>
           </div>
           <div className="flex flex-col gap-2 pb-8 pt-2 text-[11.5px] sm:flex-row sm:justify-between" style={{ color: "var(--muted)" }}>
-            <span>© {new Date().getFullYear()} LootVault. All rights reserved.</span>
+            <span>© {new Date().getFullYear()} LootVault. All rights reserved. Demo data shown before launch.</span>
             <span>
               <Link href="/terms" className="hover:underline">
                 Terms of Service

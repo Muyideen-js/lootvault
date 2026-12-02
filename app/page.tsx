@@ -12,6 +12,8 @@ import {
 import { DOCS_URL } from "@/components/site/site-nav";
 import { HeroFloaters, type Floater } from "@/components/site/hero-floaters";
 import { TypeHeading } from "@/components/site/type-heading";
+import { TokenSection } from "@/components/site/token-section";
+import { TOKEN } from "@/lib/token";
 
 /**
  * The protocol site's front page, in the drafting frame: an outer hairline
@@ -221,12 +223,15 @@ export default function Home() {
                 storefront, your stock, provable draws, and 75% of every fee
                 reaching your wallet.
               </p>
-              <div className="mt-8 flex items-center gap-4">
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
                 <Link
                   href="/explore"
                   className="btn-solid px-7 py-[14px] text-[12px] leading-none"
                 >
                   Explore
+                </Link>
+                <Link href="/store" className="store-cta !h-[40px] !px-4">
+                  Try the storefront <span className="store-tag">No wallet</span>
                 </Link>
                 <a
                   href={DOCS_URL}
@@ -473,6 +478,9 @@ export default function Home() {
               Metaplex Core, including vaulted TCG cards.
             </p>
           </section>
+
+          <SectionRule label={`$${TOKEN.ticker}`} />
+          <TokenSection />
         </main>
       </div>
 
