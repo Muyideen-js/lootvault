@@ -131,11 +131,11 @@ Two pools ship as examples, one of each mode. Replace them with yours: a storefr
 
 ### Try it on devnet
 
-With no settings the storefront runs on Solana devnet and sells `pools.devnet.json`, which ships with OpenGacha's public demo pool (`DtDRuh7hW5LuLUnAhaQcZdb7iTxdxfJGtLZu9VxhMRiz`): a hundred fake cards backed with 0.002 to 0.02 devnet SOL each, open to deposits, relist on. The program is the same one as on mainnet, at the same address, and NFW settles draws there too, so pull, keep, buyback, relist, deposit and withdraw all behave as they will for real.
+With no settings the storefront runs on Solana devnet and sells `pools.devnet.json`, which ships with the public devnet pool (`DtDRuh7hW5LuLUnAhaQcZdb7iTxdxfJGtLZu9VxhMRiz`): a hundred cards backed with 0.002 to 0.02 devnet SOL each, open to deposits, relist on. The program is the same one as on mainnet, at the same address, and NFW settles draws there too, so pull, keep, buyback, relist, deposit and withdraw all behave as they will for real.
 
 1. Get devnet SOL at [faucet.solana.com](https://faucet.solana.com); 1 SOL lasts a long time at about 0.008 SOL a pull.
 2. Put your wallet on devnet. Phantom: Settings, Developer Settings, Testnet Mode, Solana Devnet.
-3. `npm run dev`, open the demo pack, pull.
+3. `npm run dev`, open the Genesis Pack, pull.
 
 Devnet reads go to Solana's public devnet endpoint, or to `DEVNET_RPC_URL` if you set one; `RPC_URL` is never used on devnet, so a mainnet key cannot end up serving test traffic. Explorer links land on devnet. When your flow works, set `NEXT_PUBLIC_CLUSTER=mainnet`, put your pool in `pools.json`, and ship.
 

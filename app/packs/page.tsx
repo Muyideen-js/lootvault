@@ -13,6 +13,10 @@
  * the same keep-or-buyback question with the pool's real bid, no wallet and
  * no SOL, so nobody has to connect anything to see what they are buying.
  * Free pulls are remembered in this browser.
+ *
+ * `?pack=<slug>` opens a pack announced for launch (lib/packs): its own
+ * name, art and copy, and the free pull, which draws from the live pool.
+ * Paid pulls wait for that pack's own pool to go on chain.
  */
 
 import { Suspense, useEffect, useRef, useState } from "react";
@@ -26,6 +30,7 @@ import { PullControls } from "@/components/pull-controls";
 import { SideTabs, type Tab } from "@/components/side-tabs";
 import { DemoChoice, FreePullHistory, useFreePulls, type DemoPull } from "@/components/demo-choice";
 import { cashOutPayout, sol } from "@/lib/gacha/price";
+import { PACK_ACCENT, PACK_ART, upcomingPack, type PackEntry } from "@/lib/packs";
 import { usePlay } from "@/lib/play";
 import { usePoolSlug } from "@/lib/use-pool-slug";
 import { formatOdds, revealCard } from "@/lib/reveal";
@@ -40,14 +45,18 @@ export default function PacksScreen() {
 
 function PacksRoute() {
   const [slug, setSlug] = usePoolSlug();
+  const upcoming = upcomingPack(useSearchParams().get("pack"));
   // Keyed on the slug so a pack switch is a clean remount: no draw state
   // from one pool ever meets the price of another.
-  return <Packs key={slug} slug={slug} onPick={setSlug} />;
+  return <Packs key={`${slug}-${upcoming?.slug ?? ""}`} slug={slug} onPick={setSlug} upcoming={upcoming} />;
 }
 
-function Packs({ slug, onPick }: { slug: string; onPick: (s: string) => void }) {
+function Packs({ slug, onPick, upcoming }: { slug: string; onPick: (s: string) => void; upcoming?: PackEntry }) {
   const play = usePlay(slug);
-  const { config, snapshot, stage } = play;
+  const { snapshot, stage } = play;
+  const config = upcoming
+    ? { ...play.config, name: upcoming.name, tagline: upcoming.blurb, art: PACK_ART[upcoming.tone], accent: PACK_ACCENT[upcoming.tone] }
+    : play.config;
 
   /* `?settle=<requestId>`, the header's Open acquisitions menu sending the
      buyer straight into a decision: once this wallet's open pulls in this
@@ -126,6 +135,7 @@ function Packs({ slug, onPick }: { slug: string; onPick: (s: string) => void }) 
       aside={<SideTabs selected={slug} onSelect={onPick} snapshot={snapshot} locked={ripping} tab={tab} onTab={setTab} />}
       asideWide={tab === "inside"}
       sheet={<BuilderPanel config={config} snapshot={snapshot} />}
+      upcoming={!!upcoming}
       stage={
         <>
           <PackRip
@@ -161,7 +171,9 @@ function Packs({ slug, onPick }: { slug: string; onPick: (s: string) => void }) 
           <div className="flex flex-wrap items-center justify-between gap-4">
             <p className="m-0 text-[12.5px] leading-[1.55]" style={{ color: "var(--muted)" }}>
               {demo
-                ? "Free pull: a random card from the real pool, same odds as a paid pull. No wallet, no SOL."
+                ? upcoming
+                  ? "Free pull: a random card from the live LootVault pool, while this pack gets ready for launch. No wallet, no SOL."
+                  : "Free pull: a random card from the real pool, same odds as a paid pull. No wallet, no SOL."
                 : stage === "waiting"
                   ? "Your pull is on chain. The draw lands in a few seconds and is verifiable."
                   : "Drawn. Decide what happens to the card."}
@@ -173,7 +185,7 @@ function Packs({ slug, onPick }: { slug: string; onPick: (s: string) => void }) 
             )}
           </div>
         ) : (
-          <PullControls play={play} onDemo={runDemo} />
+          <PullControls play={play} onDemo={runDemo} upcoming={!!upcoming} />
         )
       }
     />

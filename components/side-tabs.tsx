@@ -6,11 +6,14 @@
  * choosing a pack, or reading the odds on the one they chose.
  */
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 
 import { PoolShelf } from "@/components/pool-shelf";
 import { BAND } from "@/components/slab";
 import { POOLS } from "@/lib/config";
+import { PACK_ART, PACKS } from "@/lib/packs";
 import type { Snapshot } from "@/lib/mirror";
 import { formatOdds, rarityOf } from "@/lib/reveal";
 
@@ -48,7 +51,7 @@ export function SideTabs({
     return () => clearTimeout(t);
   }, [tab]);
   const tabs: [Tab, string][] = [
-    ["packs", `Packs · ${POOLS.length}`],
+    ["packs", `Packs · ${PACKS.length}`],
     ["inside", `In this pack${snapshot ? ` · ${snapshot.pool.activePositions}` : ""}`],
   ];
   return (
@@ -91,6 +94,8 @@ export function SideTabs({
 }
 
 function PackList({ selected, onSelect, locked }: { selected: string; onSelect: (slug: string) => void; locked: boolean }) {
+  // On /packs?pack=<slug> an announced pack is open; the live rows are not.
+  const pack = useSearchParams().get("pack");
   const [quotes, setQuotes] = useState<Record<string, { price: string; cards: number }>>({});
 
   // One quote per row, refreshed slowly: this is a menu, not a ticker.
@@ -122,10 +127,27 @@ function PackList({ selected, onSelect, locked }: { selected: string; onSelect: 
   return (
     <ul className="rows m-0 list-none p-0">
       {POOLS.map((p) => {
-        const on = p.slug === selected;
+        const on = !pack && p.slug === selected;
         const q = quotes[p.slug];
         return (
           <li key={p.slug}>
+            {pack ? (
+              // Leaving an announced pack is a navigation: the url names it.
+              <Link
+                href={`/packs?pool=${p.slug}`}
+                onClick={(ev) => locked && ev.preventDefault()}
+                className={`hover-corners flex w-full items-center gap-3.5 px-5 py-3.5 text-left ${locked ? "cursor-not-allowed opacity-60" : ""}`}
+              >
+              <img src={p.art} alt="" className="h-14 w-11 shrink-0 object-contain" draggable={false} />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[13px] font-medium">{p.name}</span>
+                <span className="label">{q ? `${q.cards} cards` : "…"}</span>
+              </span>
+              <span className="figure shrink-0 text-[12.5px]" style={{ color: on ? "var(--accent-lit)" : "var(--text)" }}>
+                {q ? `${q.price} SOL` : "…"}
+              </span>
+            </Link>
+            ) : (
             <button
               onClick={() => onSelect(p.slug)}
               disabled={locked}
@@ -142,12 +164,35 @@ function PackList({ selected, onSelect, locked }: { selected: string; onSelect: 
                 {q ? `${q.price} SOL` : "…"}
               </span>
             </button>
+            )}
           </li>
         );
       })}
-      <li className="px-4 py-3.5 text-[11.5px] leading-[1.6]" style={{ color: "var(--faint)" }}>
-        Add a pack in <code className="figure text-[11px]">pools.json</code>: any pool on the gacha program.
-      </li>
+      {PACKS.filter((e) => !e.live).map((e) => {
+        const on = pack === e.slug;
+        return (
+          <li key={e.slug}>
+            <Link
+              href={`/packs?pack=${e.slug}`}
+              aria-current={on ? "true" : undefined}
+              onClick={(ev) => locked && ev.preventDefault()}
+              style={{ background: on ? "var(--cell)" : "transparent" }}
+              className={`hover-corners flex w-full items-center gap-3.5 px-5 py-3.5 text-left ${locked ? "cursor-not-allowed opacity-60" : ""}`}
+            >
+              <img src={PACK_ART[e.tone]} alt="" className="h-14 w-11 shrink-0 object-contain" draggable={false} />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[13px] font-medium">{e.name}</span>
+                <span className="label" style={{ color: "var(--accent)" }}>
+                  Coming soon
+                </span>
+              </span>
+              <span className="figure shrink-0 text-[12.5px]" style={{ color: "var(--faint)" }}>
+                TBA
+              </span>
+            </Link>
+          </li>
+        );
+      })}
     </ul>
   );
 }

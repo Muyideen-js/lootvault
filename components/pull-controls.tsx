@@ -10,7 +10,7 @@
 
 import type { Play } from "@/lib/play";
 
-export function PullControls({ play, onDemo }: { play: Play; onDemo: () => void }) {
+export function PullControls({ play, onDemo, upcoming = false }: { play: Play; onDemo: () => void; upcoming?: boolean }) {
   const { snapshot, stage } = play;
   const price = snapshot?.pool.priceSol ?? "…";
   const wallet = play.wallet?.toBase58();
@@ -26,10 +26,10 @@ export function PullControls({ play, onDemo }: { play: Play; onDemo: () => void 
         </button>
         <button
           onClick={() => void play.pull(1)}
-          disabled={stage === "signing" || !snapshot || paused}
+          disabled={upcoming || stage === "signing" || !snapshot || paused}
           className="btn-ghost px-5 py-3 text-[11px] leading-none"
         >
-          {paused ? "Pulls are paused" : stage === "signing" ? "Confirm in your wallet" : `Pull with wallet · ${price} SOL`}
+          {upcoming ? "Paid pulls open at launch" : paused ? "Pulls are paused" : stage === "signing" ? "Confirm in your wallet" : `Pull with wallet · ${price} SOL`}
         </button>
 
         <p className="m-0 ml-auto max-w-[38ch] text-[11.5px] leading-[1.55]" style={{ color: "var(--muted)" }}>

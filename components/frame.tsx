@@ -23,6 +23,7 @@ export function Storefront({
   aside,
   asideWide = false,
   sheet,
+  upcoming = false,
 }: {
   config: PoolConfig;
   snapshot: Snapshot | null;
@@ -36,8 +37,11 @@ export function Storefront({
       there. The stage keeps its shelf, so the pull never leaves. */
   asideWide?: boolean;
   sheet: React.ReactNode;
+  /** A pack announced for launch: badged, and the live pool's figures are not its own. */
+  upcoming?: boolean;
 }) {
   const p = snapshot?.pool;
+  const own = upcoming ? undefined : p;
   return (
     <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6">
       <main className="frame flex min-h-[calc(100vh-var(--nav-h))] flex-col">
@@ -51,6 +55,11 @@ export function Storefront({
               <span className="label px-2 py-1 leading-none" style={{ border: "1px solid var(--hairline)" }}>
                 {p ? (p.ownStock ? "Own stock" : "Open deposits") : "Reading"}
               </span>
+              {upcoming && (
+                <span className="label px-2 py-1 leading-none" style={{ border: "1px solid var(--accent)", color: "var(--accent)" }}>
+                  Coming soon
+                </span>
+              )}
               {p?.acquisitionsPaused && (
                 <span className="label px-2 py-1 leading-none" style={{ border: "1px solid var(--accent)", color: "var(--accent)" }}>
                   Pulls paused
@@ -60,19 +69,23 @@ export function Storefront({
             <p className="m-0 mt-2 max-w-[62ch] text-[13px] leading-[1.65]" style={{ color: "var(--muted)" }}>
               {config.tagline}
             </p>
-            {p && (
+            {own && (
               <p className="label m-0 mt-2.5 sm:hidden">
-                {p.activePositions} cards · {p.pullCount} pulls
+                {own.activePositions} cards · {own.pullCount} pulls
               </p>
             )}
           </div>
 
           <div className="flex w-full items-end justify-between gap-6 sm:w-auto sm:justify-end">
-            <Figure k="Cards in the case" v={p ? String(p.activePositions) : null} />
-            <Figure k="Pulls" v={p ? String(p.pullCount) : null} />
+            <Figure k="Cards in the case" v={upcoming ? "—" : p ? String(p.activePositions) : null} />
+            <Figure k="Pulls" v={upcoming ? "—" : p ? String(p.pullCount) : null} />
             <div className="flex items-baseline gap-3 sm:block sm:text-right">
               <span className="label whitespace-nowrap">Price per pull</span>
-              {p ? (
+              {upcoming ? (
+                <p className="figure m-0 text-[24px] leading-none sm:mt-1.5 sm:text-[28px]" style={{ color: "var(--faint)" }}>
+                  TBA
+                </p>
+              ) : p ? (
                 <p className="figure m-0 text-[24px] leading-none sm:mt-1.5 sm:text-[28px]" style={{ color: "var(--accent)" }}>
                   {p.priceSol}
                   <span className="ml-1.5 text-[12px]" style={{ color: "var(--faint)" }}>

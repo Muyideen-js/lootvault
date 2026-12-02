@@ -77,7 +77,7 @@ export function TokenSection() {
         </div>
         <CABlock />
         <p className="label m-0" style={{ lineHeight: 1.7 }}>
-          Token parameters are placeholders until launch · the storefront demo runs on Solana devnet
+          Token parameters are placeholders until launch · the storefront runs on Solana devnet until launch
         </p>
       </div>
     </section>

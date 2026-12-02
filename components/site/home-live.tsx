@@ -168,7 +168,7 @@ export function LiveTotals() {
       <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4" style={{ borderBottom: "1px solid var(--hairline)" }}>
         <span className="flex items-center gap-2 text-[14px]">
           <span className="heading text-[15px]">{POOL?.name ?? "Your pack"}</span>
-          <span style={{ color: "var(--muted)" }}>· the demo shop on this engine</span>
+          <span style={{ color: "var(--muted)" }}>· the first shop on this engine</span>
         </span>
         <span className="label flex items-center gap-2" style={{ color: "var(--accent)" }}>
           <span className="inline-block size-1.5 rounded-full" style={{ background: "var(--accent)" }} /> Live totals

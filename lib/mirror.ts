@@ -17,7 +17,7 @@ import { shelfArt } from "@/lib/directory";
 import { expectedValue, sol } from "@/lib/gacha/price";
 import * as store from "@/lib/db";
 import { POOLS } from "@/lib/config";
-import { lootvaultArt } from "@/lib/display-art";
+import { lootvaultArt, lootvaultName } from "@/lib/display-art";
 
 const POOL_TTL_MS = 8_000;
 
@@ -156,6 +156,7 @@ async function assemble(address: string, pool: PoolJson, rows: store.StoredPosit
   const ev = BigInt(pool.evLamports);
   const cards: CardJson[] = rows.map((r) => {
     const m = metas.get(r.mint);
+    const art = ownArt ? lootvaultArt(r.mint, BigInt(r.backing), ev) : null;
     return {
       address: r.address,
       mint: r.mint,
@@ -168,8 +169,8 @@ async function assemble(address: string, pool: PoolJson, rows: store.StoredPosit
       pendingRequest: r.pendingRequest,
       standard: r.standard,
       odds: r.odds,
-      name: m?.name ?? `${r.mint.slice(0, 4)}…${r.mint.slice(-4)}`,
-      image: ownArt ? lootvaultArt(r.mint, BigInt(r.backing), ev) : m?.image ? gatewayUrl(m.image) : null,
+      name: art ? lootvaultName(art, m?.name) : (m?.name ?? `${r.mint.slice(0, 4)}…${r.mint.slice(-4)}`),
+      image: art ?? (m?.image ? gatewayUrl(m.image) : null),
       collection: m?.collection ?? null,
       tokenStandard: m?.tokenStandard ?? null,
       ruleSet: m?.ruleSet ?? null,

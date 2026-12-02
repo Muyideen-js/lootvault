@@ -8,7 +8,7 @@
  * in flight, braking onto the card you drew. The card it stops on is then
  * sealed and handed over for the same decision.
  *
- * "Free demo" spins and lands on a random card from the pool: no wallet,
+ * "Free spin" spins and lands on a random card from the pool: no wallet,
  * no SOL.
  */
 
@@ -123,7 +123,7 @@ function Reel({ slug, onPick }: { slug: string; onPick: (s: string) => void }) {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <p className="m-0 text-[12.5px] leading-[1.55]" style={{ color: "var(--muted)" }}>
               {demo
-                ? "This is a demo spin — same odds, no wallet, no SOL."
+                ? "Free spin: a random card from the real pool, same odds as a paid pull. No wallet, no SOL."
                 : stage === "waiting"
                   ? "Your pull is on chain. The reel lands when the draw does."
                   : "Drawn. Decide what happens to the card."}

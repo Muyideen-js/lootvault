@@ -5,6 +5,9 @@
  * pool's fake cards borrow another project's art, and a storefront should
  * not wear that. A real pool leaves cardArt unset and shows its real NFTs.
  *
+ * The card's name follows its art (the borrowed metadata names do not),
+ * keeping the number its metadata gives it.
+ *
  * The pick is deterministic per mint, so a card looks the same everywhere,
  * and rarer cards draw from the grander creatures.
  */
@@ -30,6 +33,23 @@ function hash(s: string): number {
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
   return h >>> 0;
+}
+
+const TITLE: Record<string, string> = {
+  fox: "Ember Fox",
+  stag: "Moss Stag",
+  turtle: "Tide Turtle",
+  owl: "Night Owl",
+  golem: "Stone Golem",
+  panther: "Shadow Panther",
+  eagle: "Storm Eagle",
+  dragon: "Elder Dragon",
+};
+
+export function lootvaultName(art: string, metaName: string | undefined): string {
+  const key = art.match(/slab-(\w+)\./)?.[1] ?? "";
+  const num = metaName?.match(/#\s*(\d+)/)?.[1];
+  return `${TITLE[key] ?? "LootVault Card"}${num ? ` #${num}` : ""}`;
 }
 
 export function lootvaultArt(mint: string, backingLamports: bigint, evLamports: bigint): string {

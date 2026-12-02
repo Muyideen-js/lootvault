@@ -11,6 +11,7 @@
 import { useEffect, useState } from "react";
 
 import { BAND, type RevealCard } from "@/components/slab";
+import { lootvaultName } from "@/lib/display-art";
 
 export interface DemoPull {
   card: RevealCard;
@@ -25,7 +26,12 @@ const KEY = "lootvault.freePulls";
 function load(): DemoPull[] {
   try {
     const raw = localStorage.getItem(KEY);
-    return raw ? (JSON.parse(raw) as DemoPull[]) : [];
+    const list = raw ? (JSON.parse(raw) as DemoPull[]) : [];
+    // Pulls saved before cards were named after their art keep the old
+    // metadata name; give them the name the card shows now.
+    return list.map((p) =>
+      p.card.image && /^devnet/i.test(p.card.name) ? { ...p, card: { ...p.card, name: lootvaultName(p.card.image, p.card.name) } } : p,
+    );
   } catch {
     return [];
   }

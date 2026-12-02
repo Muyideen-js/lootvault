@@ -8,7 +8,7 @@
  *  - links.*: optional overrides; empty => built from TOKEN_CA.
  *
  * The figures are launch parameters, placeholders until launch. Separate
- * from the storefront, whose demo pools run on Solana devnet.
+ * from the storefront, which runs on Solana devnet until launch.
  */
 
 export type ChainKey = "solana" | "bnb" | "elysium";

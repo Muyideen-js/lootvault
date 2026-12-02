@@ -1,5 +1,5 @@
-// Bakes the LootVault label onto the blank black foil: public/art/pack-demo.webp,
-// the demo pool's pack art. Run: node scripts/demo-pack.mjs
+// Bakes the LootVault label onto the blank black foil: public/art/pack-genesis.webp,
+// the Genesis pool's pack art. Run: node scripts/genesis-pack.mjs
 import sharp from "sharp";
 
 const base = "public/art/pack-black.webp";
@@ -16,7 +16,7 @@ const text = (y, size, body, extra = "") =>
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
   <g transform="translate(${x} ${H * 0.115}) scale(${W * 0.0026})">${chest}</g>
   <text x="${x + W * 0.12}" y="${H * 0.155}" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="${W * 0.085}" fill="#fff">LootVault</text>
-  ${text(H * 0.62, big, "Demo", 'letter-spacing="-3"')}
+  ${text(H * 0.62, big * 0.82, "Genesis", 'letter-spacing="-3"')}
   ${text(H * 0.62 + big * 0.95, big, "Pack", 'letter-spacing="-3"')}
   <text x="${x}" y="${H * 0.855}" font-family="Consolas, monospace" font-weight="700" font-size="${W * 0.045}" fill="rgba(255,255,255,.6)" letter-spacing="2">PROVABLE · VRF</text>
 </svg>`;
@@ -24,5 +24,5 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
 await sharp(base)
   .composite([{ input: Buffer.from(svg), left: 0, top: 0 }])
   .webp({ quality: 88, alphaQuality: 90 })
-  .toFile("public/art/pack-demo.webp");
-console.log("public/art/pack-demo.webp written");
+  .toFile("public/art/pack-genesis.webp");
+console.log("public/art/pack-genesis.webp written");
